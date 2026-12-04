@@ -2,14 +2,74 @@
 
 ## Overview
 
-Briefly explain the purpose of this document and that the components below
-were identified by reviewing the application's screens.
+This document provides an overview of the reusable components identified and implemented in the Taskly application.
 
+The components listed below were identified by reviewing the application's screens and analyzing repeated UI elements, patterns, and functionality that can be shared across different pages.
 ---
 
 ## Project Folder Structure
 
-In this project, we use a combination of **Feature-Based Architecture** and **Atomic Design** to keep the code organized, reusable, and easy to maintain
+## Project Structure
+
+The project is organized using a feature-based structure with Atomic Design to keep the code organized and make components easier to maintain and reuse
+
+```text
+src/
+├── app/
+│   ├── login/
+│   ├── sign-up/
+│   ├── globals.css
+│   ├── layout.tsx
+│   └── page.tsx
+│
+├── assets/
+│   ├── done.svg
+│   ├── Icon.svg
+│   ├── requir.svg
+│
+├── components/
+│   ├── shared/
+│   └── ui/
+│       ├── atoms/
+│       │   ├── Button.tsx
+│       │   └── Input.tsx
+│       └── molecules/
+│
+├── features/
+│   ├── auth/
+│   │   ├── molecules/
+│   │   ├── organisms/
+│   │   ├── templates/
+│   │   └── types/
+│   │
+│   ├── dashboard/
+│   ├── epics/
+│   ├── members/
+│   ├── projects/
+│   └── tasks/
+│
+├── hooks/
+├── lib/
+├── types/
+└── utils/
+```
+
+### Folder Description
+
+- **app:** Contains application routes, layouts, and global styles
+- **assets:** Contains SVG icons and design-related images
+- **components/ui:** Contains reusable UI components shared across the application
+- **features:** Contains components and files related to each application feature
+- **hooks:** Contains custom React hooks
+- **lib:** Contains libraries and their configurations
+- **types:** Contains shared TypeScript declarations and types
+- **utils:** Contains reusable helper functions
+
+Each feature follows Atomic Design where needed:
+
+- **Molecules:** Small components built from simpler UI elements
+- **Organisms:** Larger components made up of smaller components
+- **Templates:** Components that define the page layout and structure
 
 ### Feature-Based Structure
 
