@@ -1,7 +1,6 @@
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
-
-const ONE_MONTH_SECONDS = 30 * 24 * 60 * 60;
+import { ONE_MONTH_SECONDS } from "../cookies";
 
 export async function createClient() {
   const cookieStore = await cookies();

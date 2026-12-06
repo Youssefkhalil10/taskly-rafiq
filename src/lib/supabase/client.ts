@@ -3,9 +3,8 @@ import {
   parseCookieHeader,
   serializeCookieHeader,
 } from "@supabase/ssr";
-
+import { ONE_MONTH_SECONDS } from "../cookies";
 const REMEMBER_ME_COOKIE = "remember_me";
-const ONE_MONTH_SECONDS = 30 * 24 * 60 * 60;
 
 function isRememberMeEnabled() {
   if (typeof document === "undefined") return false;

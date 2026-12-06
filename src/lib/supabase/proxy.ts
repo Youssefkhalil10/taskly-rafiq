@@ -1,7 +1,6 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextRequest, NextResponse } from "next/server";
-
-const ONE_MONTH_SECONDS = 30 * 24 * 60 * 60;
+import { ONE_MONTH_SECONDS } from "../cookies";
 
 export async function updateSession(request: NextRequest) {
   let supabaseResponse = NextResponse.next({
@@ -56,21 +55,6 @@ export async function updateSession(request: NextRequest) {
       },
     },
   );
-
-  const { data } = await supabase.auth.getClaims();
-
-  const claims = data?.claims;
-
-  const isProjectRoute =
-    request.nextUrl.pathname === "/project" ||
-    request.nextUrl.pathname.startsWith("/project/");
-
-  if (!claims && isProjectRoute) {
-    const url = request.nextUrl.clone();
-    url.pathname = "/login";
-
-    return NextResponse.redirect(url);
-  }
 
   return supabaseResponse;
 }
