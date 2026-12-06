@@ -60,7 +60,11 @@ export default function LoginForm() {
         </div>
 
         <div className="row-start-1 w-full sm:col-start-1 sm:row-start-1 sm:w-auto">
-          <PasswordField error={errors.password?.message} register={register} />
+          <PasswordField
+            error={errors.password?.message}
+            register={register}
+            name="password"
+          />
           {errorForm && (
             <p className="text-status-error text-micro">{errorForm}</p>
           )}

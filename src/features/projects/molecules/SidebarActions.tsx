@@ -4,7 +4,7 @@ import LogOut from "@/assets/logout.svg";
 import Back from "@/assets/back.svg";
 import { supabase } from "@/lib/supabase/client";
 import { useRouter } from "next/navigation";
-type SidbarActions = {
+type SidebarActions = {
   isCollapsed: boolean;
   onToggle: () => void;
   isMenuOpen: boolean;
@@ -13,7 +13,7 @@ export default function SidebarActions({
   isCollapsed,
   onToggle,
   isMenuOpen,
-}: SidbarActions) {
+}: SidebarActions) {
   const router = useRouter();
 
   async function logOut() {

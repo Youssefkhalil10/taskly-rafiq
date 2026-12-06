@@ -42,7 +42,10 @@ export async function createClient() {
 
               cookieStore.set(name, value, cookieOptions);
             });
-          } catch {}
+          } catch {
+            // Cookie updates are not allowed in Server Components.
+            // Session cookies are refreshed in the proxy instead.
+          }
         },
       },
     },

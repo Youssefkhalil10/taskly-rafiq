@@ -1,17 +1,25 @@
 "use client";
 import Input from "@/components/ui/atoms/Input";
-import { UseFormRegister, FieldValues, Path } from "react-hook-form";
+import {
+  UseFormRegister,
+  FieldValues,
+  Path,
+  FieldPathByValue,
+} from "react-hook-form";
 import EyeIcone from "@/assets/Icon.svg";
 import HiddenIcon from "@/assets/hidden.svg";
 import { useState } from "react";
 
-type passwordFieldProps<T extends FieldValues & { password: string }> = {
+type PasswordFieldProps<T extends FieldValues> = {
   error?: string;
   register: UseFormRegister<T>;
+  name: FieldPathByValue<T, string>;
 };
-export default function PasswordField<
-  T extends FieldValues & { password: string },
->({ error, register }: passwordFieldProps<T>) {
+export default function PasswordField<T extends FieldValues>({
+  error,
+  register,
+  name,
+}: PasswordFieldProps<T>) {
   const [showPassword, setShowPassword] = useState(false);
   return (
     <div className="order-1 w-full">
@@ -21,7 +29,7 @@ export default function PasswordField<
       <div className="relative w-full">
         <Input
           id="password"
-          register={register("password" as Path<T>)}
+          register={register(name)}
           type={!showPassword ? "password" : "text"}
           placeholder="password"
         />

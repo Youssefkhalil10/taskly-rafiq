@@ -108,6 +108,7 @@ function SignUpForm() {
           <div className="mb-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
             <div className="row-start-1 w-full sm:col-start-1 sm:row-start-1 sm:w-auto">
               <PasswordField
+                name="password"
                 error={errors.password?.message}
                 register={register}
               />
