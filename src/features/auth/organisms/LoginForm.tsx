@@ -10,6 +10,7 @@ import FormField from "../molecules/FormField";
 import PasswordField from "../molecules/PasswordField";
 import Button from "@/components/ui/atoms/Button";
 import { useState } from "react";
+import Link from "next/link";
 export default function LoginForm() {
   const [errorForm, setErrorForm] = useState("");
   const {
@@ -81,9 +82,12 @@ export default function LoginForm() {
             </label>
           </div>
 
-          <a href="/forgetpassword" className="text-primary text-body-medium-3">
+          <Link
+            href="/forgetpassword"
+            className="text-primary text-body-medium-3"
+          >
             Forget Password?
-          </a>
+          </Link>
         </div>
 
         <div className="mt-6 text-center hover:cursor-pointer">
@@ -94,12 +98,12 @@ export default function LoginForm() {
           <span className="text-body-medium-2 text-palette-012">
             Dont have an account?
           </span>
-          <a
+          <Link
             href="/sign-up"
             className="text-primary text-label-medium mt-7 ml-1"
           >
             Sign up
-          </a>
+          </Link>
         </div>
       </form>
     </>

@@ -15,6 +15,7 @@ import PasswordField from "../molecules/PasswordField";
 import Button from "@/components/ui/atoms/Button";
 import DoneIcon from "@/assets/done.svg";
 import RequireIcon from "@/assets/requir.svg";
+import Link from "next/link";
 function SignUpForm() {
   const [serverError, setServerError] = useState<string>("");
   const {
@@ -165,9 +166,12 @@ function SignUpForm() {
           <span className="text-body-medium-2 text-palette-012">
             Already have an account?
           </span>
-          <a href="/login" className="text-primary text-label-medium mt-7 ml-1">
+          <Link
+            href="/login"
+            className="text-primary text-label-medium mt-7 ml-1"
+          >
             Log in
-          </a>
+          </Link>
         </div>
       </div>
     </>
