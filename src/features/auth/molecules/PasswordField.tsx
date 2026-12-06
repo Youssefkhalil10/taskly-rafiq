@@ -20,9 +20,9 @@ export default function PasswordField<
       </label>
       <div className="relative w-full">
         <Input
-          id=""
+          id="password"
           register={register("password" as Path<T>)}
-          type={showPassword ? "password" : "text"}
+          type={!showPassword ? "password" : "text"}
           placeholder="password"
         />
 
@@ -30,8 +30,9 @@ export default function PasswordField<
           className="absolute top-1/2 right-6 mt-1 -translate-y-1/2 cursor-pointer sm:right-3"
           type="button"
           onClick={() => setShowPassword(!showPassword)}
+          aria-label={showPassword ? "hide-password" : "show-password"}
         >
-          {!showPassword ? (
+          {showPassword ? (
             <HiddenIcon width={24} height={24} />
           ) : (
             <EyeIcone width={24} height={24} />

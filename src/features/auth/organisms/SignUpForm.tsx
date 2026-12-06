@@ -20,7 +20,7 @@ function SignUpForm() {
   const {
     register,
     handleSubmit,
-    formState: { errors },
+    formState: { errors, isSubmitting },
     control,
   } = useForm<SignUpValues>({
     resolver: zodResolver(signUpSchema),
@@ -87,7 +87,7 @@ function SignUpForm() {
               label="Email"
               name="email"
               type="email"
-              error={errors.name?.message}
+              error={errors.email?.message}
               placeholder="yourname@company.com"
               register={register}
             />
@@ -117,7 +117,7 @@ function SignUpForm() {
                 label="Confirm Password"
                 name="confirmPassword"
                 type="password"
-                error={errors.password?.message}
+                error={errors.confirmPassword?.message}
                 placeholder="Repeat your password"
                 register={register}
               />
@@ -152,7 +152,9 @@ function SignUpForm() {
           </div>
 
           <div className="mt-6 text-center">
-            <Button>Create Account</Button>
+            <Button>
+              {isSubmitting ? "Creating account..." : "Create Account"}
+            </Button>
           </div>
           <div>
             {serverError && <p className="text-status-error">{serverError}</p>}

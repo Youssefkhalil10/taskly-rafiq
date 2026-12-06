@@ -15,7 +15,7 @@ export default function LoginForm() {
   const {
     register,
     handleSubmit,
-    formState: { errors },
+    formState: { errors, isSubmitting },
   } = useForm<loginInput, undefined, loginValues>({
     resolver: zodResolver(loginSchema),
   });
@@ -87,7 +87,7 @@ export default function LoginForm() {
         </div>
 
         <div className="mt-6 text-center hover:cursor-pointer">
-          <Button>Log in</Button>
+          <Button>{isSubmitting ? "Logging in..." : "Log in"}</Button>
         </div>
 
         <div className="mt-4 text-center">
