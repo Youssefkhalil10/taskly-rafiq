@@ -8,7 +8,6 @@ import {
   SignUpValues,
 } from "@/features/auth/schemas/signUpSchema";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { supabase } from "@/lib/supabase/client";
 
 import FormField from "../molecules/FormField";
 import PasswordField from "../molecules/PasswordField";
@@ -29,21 +28,30 @@ function SignUpForm() {
 
   const router = useRouter();
   async function onSubmit(formValues: SignUpValues) {
-    const { error } = await supabase.auth.signUp({
-      email: formValues.email,
-      password: formValues.password,
-      options: {
-        data: {
-          name: formValues.name,
-          job_title: formValues.jobTitle,
+    try {
+      const response = await fetch("/api/auth/signup", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
         },
-      },
-    });
-    if (error) {
-      setServerError(error.message);
-      return;
+        body: JSON.stringify({
+          email: formValues.email,
+          password: formValues.password,
+          data: {
+            name: formValues.name,
+            job_title: formValues.jobTitle,
+          },
+        }),
+      });
+      const result = await response.json();
+      if (!response.ok) {
+        setServerError(result.message || "Sign up failed");
+        return;
+      }
+      router.push("/login");
+    } catch {
+      setServerError("Something went wrong. please try again");
     }
-    router.push("/login");
   }
   const passwordValue =
     useWatch({

@@ -1,5 +1,4 @@
 import Burger from "@/assets/Burger.svg";
-import { supabase } from "@/lib/supabase/client";
 import { useEffect, useState } from "react";
 
 type NavbarProps = {
@@ -12,17 +11,17 @@ export default function Navbar({ onMenuClick, isMenuOpen }: NavbarProps) {
   const [jobTitle, setJobTitle] = useState("");
   useEffect(() => {
     async function getUserData() {
-      const {
-        data: { user },
-        error,
-      } = await supabase.auth.getUser();
-
-      if (error) {
+      try {
+        const response = await fetch("/api/auth/user");
+        const data = await response.json();
+        if (!response.ok) {
+          return;
+        }
+        setFullName(data.user.name);
+        setJobTitle(data.user.job_title);
+      } catch {
         return;
       }
-
-      setFullName(user?.user_metadata?.name ?? "");
-      setJobTitle(user?.user_metadata?.job_title ?? "");
     }
 
     getUserData();

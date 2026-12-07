@@ -2,8 +2,8 @@
 import Collaspe from "@/assets/collaspe.svg";
 import LogOut from "@/assets/logout.svg";
 import Back from "@/assets/back.svg";
-import { supabase } from "@/lib/supabase/client";
 import { useRouter } from "next/navigation";
+import { useState } from "react";
 type SidebarActions = {
   isCollapsed: boolean;
   onToggle: () => void;
@@ -15,15 +15,23 @@ export default function SidebarActions({
   isMenuOpen,
 }: SidebarActions) {
   const router = useRouter();
+  const [isPending, setIsPending] = useState(false);
 
   async function logOut() {
-    const { error } = await supabase.auth.signOut();
-
-    if (error) {
-      return;
+    setIsPending(true);
+    try {
+      const response = await fetch("/api/auth/logout", {
+        method: "POST",
+      });
+      if (!response.ok) {
+        setIsPending(false);
+        return;
+      }
+      router.replace("/login");
+      router.refresh();
+    } catch {
+      setIsPending(false);
     }
-
-    router.push("/login");
   }
   return (
     <div>
@@ -45,7 +53,7 @@ export default function SidebarActions({
         <LogOut width={18} height={18} />
         {!isCollapsed && (
           <button onClick={logOut} className="hover:cursor-pointer">
-            Log Out
+            {isPending ? "Logging out..." : "Log Out"}
           </button>
         )}
       </div>

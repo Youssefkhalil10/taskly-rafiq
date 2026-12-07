@@ -3,7 +3,6 @@ import Input from "@/components/ui/atoms/Input";
 import {
   UseFormRegister,
   FieldValues,
-  Path,
   FieldPathByValue,
 } from "react-hook-form";
 import EyeIcone from "@/assets/Icon.svg";

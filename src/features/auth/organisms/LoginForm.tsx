@@ -1,10 +1,8 @@
 "use client";
 import { useForm } from "react-hook-form";
 import { loginInput, loginSchema, loginValues } from "../schemas/logInSchema";
-import { supabase } from "@/lib/supabase/client";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter } from "next/navigation";
-import { setRememberMe } from "@/lib/cookies";
 
 import FormField from "../molecules/FormField";
 import PasswordField from "../molecules/PasswordField";
@@ -24,18 +22,27 @@ export default function LoginForm() {
   const router = useRouter();
 
   async function onSubmit(formValues: loginValues) {
-    const rememberMe = formValues.rememberMe;
-    setRememberMe(rememberMe);
-    const { error } = await supabase.auth.signInWithPassword({
-      email: formValues.email,
-      password: formValues.password,
-    });
-    if (error) {
-      setRememberMe(false);
-      setErrorForm("Invalid email or password.");
-      return;
+    try {
+      const response = await fetch("/api/auth/login", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          email: formValues.email,
+          password: formValues.password,
+          rememberMe: formValues.rememberMe,
+        }),
+      });
+
+      if (!response.ok) {
+        setErrorForm("Login faild");
+        return;
+      }
+      router.push("/project");
+    } catch {
+      setErrorForm("Somthing went wrong. please try again.");
     }
-    router.push("/project");
   }
   return (
     <>
