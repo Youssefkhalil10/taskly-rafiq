@@ -8,7 +8,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Tasklt",
+  title: "Taskly",
   description: "Task managment Application",
 };
 

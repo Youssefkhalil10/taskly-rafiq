@@ -3,7 +3,6 @@ import { ONE_MONTH_SECONDS } from "@/lib/cookies";
 import { NextRequest, NextResponse } from "next/server";
 
 export async function proxy(request: NextRequest) {
-  console.log("[Proxy] Running:", request.nextUrl.pathname);
   const accessToken = request.cookies.get("taskly_access_token")?.value;
   const refreshToken = request.cookies.get("taskly_refresh_token")?.value;
   const rememberMe =
@@ -28,7 +27,6 @@ export async function proxy(request: NextRequest) {
         },
         cache: "no-store",
       });
-      console.log("[Proxy] Access token status:", authResponse.status);
       if (authResponse.ok) {
         return NextResponse.next();
       }
@@ -36,8 +34,6 @@ export async function proxy(request: NextRequest) {
       return NextResponse.redirect(loginUrl);
     }
   }
-
-  console.log("[Proxy] Attempting token refresh...");
 
   // Refresh the session if the access token is invalid or missing.
   if (!refreshToken) {
@@ -59,7 +55,6 @@ export async function proxy(request: NextRequest) {
         cache: "no-store",
       },
     );
-    console.log("[Proxy] Refresh status:", refreshResponse.status);
 
     if (!refreshResponse.ok) {
       return NextResponse.redirect(loginUrl);

@@ -1,3 +1,4 @@
+"use client";
 import Burger from "@/assets/Burger.svg";
 import { useEffect, useState } from "react";
 
