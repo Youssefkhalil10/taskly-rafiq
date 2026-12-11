@@ -162,7 +162,7 @@ function SignUpForm() {
           </div>
 
           <div className="mt-6 text-center">
-            <Button>
+            <Button disabled={isSubmitting}>
               {isSubmitting ? "Creating account..." : "Create Account"}
             </Button>
           </div>
