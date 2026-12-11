@@ -26,8 +26,11 @@ export default function Sidebar({ isMenuOpen, onMenuClick }: SidebarProps) {
 
       <MainNavigation isCollapsed={isCollapsed} />
 
-      <div className={`flex flex-1 flex-col justify-between`}>
-        <ProjectNavigation isCollapsed={isCollapsed} />
+      <div className="flex flex-1 flex-col justify-between">
+        <div className="min-h-50">
+          <ProjectNavigation isCollapsed={isCollapsed} />
+        </div>
+
         <SidebarActions
           isCollapsed={isCollapsed}
           onToggle={() => setIscollapsed(!isCollapsed)}
