@@ -1,15 +1,58 @@
-import React from "react";
-type ContentProps = {
-  isMenuOpen: boolean;
-};
-export default function Content({ isMenuOpen }: ContentProps) {
+"use client";
+import { useEffect, useState } from "react";
+import { getProjects } from "../logic/getProjects";
+import ErrorPage from "../molecules/ErrorPage";
+import LoadingProjects from "../molecules/LoadingProjects";
+import ProjectsEmpty from "../molecules/ProjectsEmpty";
+import ProjectHeader from "../organisms/ProjectHeader";
+import ProjectList from "../organisms/ProjectList";
+import { Project } from "../types/project";
+
+export default function Content() {
+  const [projects, setProjects] = useState<Project[]>([]);
+  const [error, setError] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
+
+  useEffect(() => {
+    let isActive = true;
+    async function loadProjects() {
+      setError(false);
+      setIsLoading(true);
+
+      try {
+        const data = await getProjects();
+        if (isActive) {
+          setProjects(data);
+        }
+      } catch {
+        if (isActive) {
+          setError(true);
+        }
+      } finally {
+        if (isActive) {
+          setIsLoading(false);
+        }
+      }
+    }
+    loadProjects();
+    return () => {
+      isActive = false;
+    };
+  }, []);
+
   return (
-    <>
-      {!isMenuOpen && (
-        <div className="flex-1 overflow-y-auto text-center">
-          <h2>Our Content</h2>
-        </div>
+    <div className="flex flex-1 flex-col overflow-y-auto">
+      <ProjectHeader isLoading={isLoading} />
+
+      {isLoading ? (
+        <LoadingProjects />
+      ) : error ? (
+        <ErrorPage />
+      ) : projects.length === 0 ? (
+        <ProjectsEmpty />
+      ) : (
+        <ProjectList projects={projects} />
       )}
-    </>
+    </div>
   );
 }
