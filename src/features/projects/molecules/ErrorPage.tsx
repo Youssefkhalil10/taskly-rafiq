@@ -1,0 +1,21 @@
+export default function ErrorPage() {
+  return (
+    <div className="mt-70 text-center">
+      <div>{/* <ErrorIcon width={20} height={18} /> */}</div>
+      <div>
+        <h4 className="text-primary text-heading-h3 mt-6 mb-2">
+          Something went wrong
+        </h4>
+        <p className="text-palette-001 text-body-large mb-6">
+          We&apos;re having trouble retrieving your <br />
+          projects right now. Please try <br /> again in a moment.
+        </p>
+      </div>
+      <div className="mx-auto w-50">
+        <button className="bg-primary text-label-large w-full rounded-md px-6 py-3 text-white">
+          Retry Connection
+        </button>
+      </div>
+    </div>
+  );
+}
