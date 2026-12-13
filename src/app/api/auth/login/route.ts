@@ -47,6 +47,24 @@ export async function POST(request: Request) {
       );
     }
 
+    if (
+      typeof authData.access_token !== "string" ||
+      !authData.access_token ||
+      typeof authData.refresh_token !== "string" ||
+      !authData.refresh_token ||
+      typeof authData.expires_at !== "number" ||
+      !Number.isFinite(authData.expires_at) ||
+      typeof authData.expires_in !== "number" ||
+      !Number.isFinite(authData.expires_in) ||
+      authData.expires_in <= 0 ||
+      !authData.user ||
+      typeof authData.user !== "object"
+    ) {
+      return NextResponse.json(
+        { message: "Invalid authentication response" },
+        { status: 502 },
+      );
+    }
     const response = NextResponse.json({
       user: authData.user,
     });
@@ -67,6 +85,11 @@ export async function POST(request: Request) {
 
     //handle refreshToken
     response.cookies.set("taskly_refresh_token", authData.refresh_token, {
+      ...cookieOptions,
+      ...(rememberMe ? { maxAge: ONE_MONTH_SECONDS } : {}),
+    });
+    //handle expires_at
+    response.cookies.set("taskly_expires_at", String(authData.expires_at), {
       ...cookieOptions,
       ...(rememberMe ? { maxAge: ONE_MONTH_SECONDS } : {}),
     });
