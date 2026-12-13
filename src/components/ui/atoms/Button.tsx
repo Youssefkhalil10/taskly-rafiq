@@ -1,13 +1,18 @@
 import React, { ReactNode } from "react";
 
-type ButtonPorps = {
+type ButtonProps = {
   children: ReactNode;
   disabled?: boolean;
+  type?: "submit" | "button" | "reset";
 };
-export default function Button({ children, disabled }: ButtonPorps) {
+export default function Button({
+  children,
+  disabled,
+  type = "submit",
+}: ButtonProps) {
   return (
     <button
-      type="submit"
+      type={type}
       disabled={disabled}
       className="text-label-large w-full rounded-md bg-gradient-to-r from-[#003D9B] to-[#0052CC] px-6 py-3 text-white hover:cursor-pointer disabled:cursor-not-allowed"
     >

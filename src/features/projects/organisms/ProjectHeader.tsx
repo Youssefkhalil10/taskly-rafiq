@@ -1,4 +1,5 @@
 import Button from "@/components/ui/atoms/Button";
+import Link from "next/link";
 type ProjectHeaderProps = {
   isLoading: boolean;
 };
@@ -15,7 +16,9 @@ export default function ProjectHeader({ isLoading }: ProjectHeaderProps) {
         {isLoading ? (
           <div className="bg-palette-017/30 h-10 w-50 animate-pulse rounded-md" />
         ) : (
-          <Button>Create New Project</Button>
+          <Button type="button">
+            <Link href={"/project/add"}>Create New Project</Link>
+          </Button>
         )}
       </div>
     </div>

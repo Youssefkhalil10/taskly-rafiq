@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
-import { Toaster } from "react-hot-toast";
-
+import { Toaster } from "sonner";
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter-local",
@@ -18,7 +17,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en" className={inter.variable}>
       <body className={`flex min-h-full flex-col`}>
         {children}
-        <Toaster position="top-center" reverseOrder={false} />
+        <Toaster position="top-center" richColors />
       </body>
     </html>
   );

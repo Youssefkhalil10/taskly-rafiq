@@ -7,16 +7,18 @@ type AddFormFieldsProps = {
   register: UseFormRegister<AddProjectValues>;
   errors: FieldErrors<AddProjectValues>;
   isSubmitting: boolean;
+  description: string;
 };
 export default function AddFormFields({
   register,
   errors,
   isSubmitting,
+  description,
 }: AddFormFieldsProps) {
   return (
     <>
       <div className="mb-8">
-        <label htmlFor="projectTitle" className="text-caption text-palette-012">
+        <label htmlFor="name" className="text-caption text-palette-012">
           PROJECT TITLE <span className="text-status-error">*</span>
         </label>
         <input
@@ -38,7 +40,7 @@ export default function AddFormFields({
       <div className="">
         <div className="flex justify-between">
           <label
-            htmlFor="projectTitle"
+            htmlFor="description"
             className="text-caption text-palette-012"
           >
             Description
@@ -47,6 +49,7 @@ export default function AddFormFields({
         </div>
         <div className="flex w-full flex-col items-end">
           <textarea
+            id="description"
             {...register("description")}
             disabled={isSubmitting}
             className="bg-palette-002 text-body-large placeholder:text-body-large placeholder:text-palette-048/50 mt-2 h-37 w-full resize-none rounded-lg border border-gray-300 px-4 pt-3 outline-none"
@@ -54,7 +57,7 @@ export default function AddFormFields({
           />
 
           <span className="text-label-medium-2 text-palette-012 mt-1">
-            0 / 500 characters
+            {description.length}/ 500 characters
           </span>
         </div>
         {errors.description && (
@@ -68,7 +71,6 @@ export default function AddFormFields({
         <Link
           href={"/project"}
           className="w-full rounded-lg py-3 hover:cursor-pointer sm:w-auto"
-          type="button"
         >
           Back
         </Link>

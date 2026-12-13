@@ -9,12 +9,13 @@ import {
   AddProjectValues,
 } from "../schemas/addProjectSchema";
 import { useState } from "react";
-import toast from "react-hot-toast";
+import { toast } from "sonner";
 export default function AddForm() {
   const {
     register,
     handleSubmit,
     reset,
+    watch,
     formState: { errors, isSubmitting },
   } = useForm<AddProjectValues>({
     resolver: zodResolver(addProjectSchema),
@@ -24,26 +25,30 @@ export default function AddForm() {
     },
   });
   const [error, setError] = useState("");
+  const description = watch("description");
   async function onSubmit(formValues: AddProjectValues) {
     setError("");
+    try {
+      const response = await fetch("/api/projects", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(formValues),
+      });
 
-    const response = await fetch("/api/projects", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(formValues),
-    });
+      const result = await response.json();
 
-    const result = await response.json();
+      if (!response.ok) {
+        setError(result?.message || "Failed to create project.");
+        return;
+      }
 
-    if (!response.ok) {
-      setError(result?.message || "Failed to create project.");
-      return;
+      reset();
+      toast.success("Successfully created project!");
+    } catch {
+      setError("something went wrong, please try again.");
     }
-
-    reset();
-    toast.success("Successfully created project!");
   }
   return (
     <div className="mt-10 flex w-full justify-center px-0 sm:px-8">
@@ -55,6 +60,7 @@ export default function AddForm() {
 
         <div className="flex-1 px-4 sm:px-8">
           <AddFormFields
+            description={description}
             register={register}
             errors={errors}
             isSubmitting={isSubmitting}

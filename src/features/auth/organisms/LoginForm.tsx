@@ -36,7 +36,8 @@ export default function LoginForm() {
       });
 
       if (!response.ok) {
-        setErrorForm("Login faild");
+        const errorData = await response.json();
+        setErrorForm(errorData.message);
         return;
       }
       router.push("/project");

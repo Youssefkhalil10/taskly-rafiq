@@ -2,6 +2,7 @@ import Project1 from "@/assets/project-1.svg";
 import Project2 from "@/assets/project-2.svg";
 import Project3 from "@/assets/project-3.svg";
 import Button from "@/components/ui/atoms/Button";
+import Link from "next/link";
 
 export default function ProjectsEmpty() {
   return (
@@ -26,7 +27,9 @@ export default function ProjectsEmpty() {
       </div>
 
       <div className="mx-auto mb-15 w-55">
-        <Button>Create a new Project</Button>
+        <Button type="button">
+          <Link href={"/project/add"}>Create a new Project</Link>
+        </Button>
       </div>
     </div>
   );
