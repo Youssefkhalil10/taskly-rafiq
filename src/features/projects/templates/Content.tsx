@@ -12,7 +12,7 @@ export default function Content() {
   const [projects, setProjects] = useState<Project[]>([]);
   const [error, setError] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
-
+  const [retryCount, setRetryCount] = useState(0);
   useEffect(() => {
     let isActive = true;
     async function loadProjects() {
@@ -38,7 +38,13 @@ export default function Content() {
     return () => {
       isActive = false;
     };
-  }, []);
+  }, [retryCount]);
+
+  function handleRetry() {
+    setError(false);
+    setIsLoading(true);
+    setRetryCount((prev) => prev + 1);
+  }
 
   return (
     <div className="flex flex-1 flex-col overflow-y-auto">
@@ -48,7 +54,7 @@ export default function Content() {
           <LoadingProjects />
         </>
       ) : error ? (
-        <ErrorPage />
+        <ErrorPage onRetry={handleRetry} />
       ) : projects.length === 0 ? (
         <ProjectsEmpty />
       ) : (

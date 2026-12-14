@@ -1,5 +1,8 @@
 import Error from "@/assets/Error.svg";
-export default function ErrorPage() {
+type ErrorPageProps = {
+  onRetry: () => void;
+};
+export default function ErrorPage({ onRetry }: ErrorPageProps) {
   return (
     <div className="mt-70 text-center">
       <div className="flex justify-center">{<Error />}</div>
@@ -13,7 +16,10 @@ export default function ErrorPage() {
         </p>
       </div>
       <div className="mx-auto w-50">
-        <button className="bg-primary text-label-large w-full rounded-md px-6 py-3 text-white hover:cursor-pointer">
+        <button
+          onClick={onRetry}
+          className="bg-primary text-label-large w-full rounded-md px-6 py-3 text-white hover:cursor-pointer"
+        >
           Retry Connection
         </button>
       </div>
