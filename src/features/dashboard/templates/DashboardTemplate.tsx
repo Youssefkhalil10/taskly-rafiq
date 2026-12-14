@@ -5,6 +5,7 @@ import { useState } from "react";
 import Sidebar from "../organisms/Sidebar";
 import Navbar from "../organisms/Navbar";
 import MobileView from "../molecules/MobileView";
+import { ProjectProvider } from "@/context/ProjectContext";
 
 type DashboardTemplateProps = {
   children: React.ReactNode;
@@ -28,22 +29,24 @@ export default function DashboardTemplate({
   }
 
   return (
-    <div className="flex h-screen overflow-hidden">
-      <Sidebar isMenuOpen={isMenuOpen} onMenuClick={closeMenu} />
+    <ProjectProvider>
+      <div className="flex h-screen overflow-hidden">
+        <Sidebar isMenuOpen={isMenuOpen} onMenuClick={closeMenu} />
 
-      <div className="flex min-w-0 flex-1 flex-col">
-        <Navbar
-          isMenuOpen={isMenuOpen}
-          onMenuClick={handleMenuClick}
-          user={user}
-        />
+        <div className="flex min-w-0 flex-1 flex-col">
+          <Navbar
+            isMenuOpen={isMenuOpen}
+            onMenuClick={handleMenuClick}
+            user={user}
+          />
 
-        <main className="min-h-0 flex-1 overflow-y-auto">{children}</main>
+          <main className="min-h-0 flex-1 overflow-y-auto">{children}</main>
 
-        <div className="sm:hidden">
-          <MobileView isMenuOpen={isMenuOpen} />
+          <div className="sm:hidden">
+            <MobileView isMenuOpen={isMenuOpen} />
+          </div>
         </div>
       </div>
-    </div>
+    </ProjectProvider>
   );
 }

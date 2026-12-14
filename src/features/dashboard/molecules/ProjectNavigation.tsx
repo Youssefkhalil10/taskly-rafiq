@@ -8,6 +8,7 @@ import Details from "@/assets/details.svg";
 import VectorUp from "@/assets/VectorUp.svg";
 import { useState } from "react";
 import { useParams, usePathname } from "next/navigation";
+import { useProject } from "@/context/ProjectContext";
 
 type ProjectNavigationProps = {
   isCollapsed: boolean;
@@ -16,13 +17,13 @@ type ProjectNavigationProps = {
 
 export default function ProjectNavigation({
   isCollapsed,
-  onMenuClose,
 }: ProjectNavigationProps) {
   const { projectId } = useParams<{ projectId?: string }>();
   const pathName = usePathname();
 
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isMenuOpen, setIsMenuOpen] = useState(true);
 
+  const { currentProject, isLoading } = useProject();
   if (!projectId) return null;
 
   const navigationItems = [
@@ -69,7 +70,15 @@ export default function ProjectNavigation({
             onClick={() => setIsMenuOpen((prev) => !prev)}
           >
             <Project width={20} height={20} />
-            {!isCollapsed && <span>Active Project Na...</span>}
+            {!isCollapsed && (
+              <span>
+                {isLoading
+                  ? "Loading..."
+                  : currentProject?.name
+                    ? `${currentProject.name.slice(0, 15)}...`
+                    : "Project not found"}
+              </span>
+            )}
           </button>
 
           {isCollapsed && isMenuOpen && (
@@ -103,7 +112,7 @@ export default function ProjectNavigation({
         )}
       </div>
 
-      {!isCollapsed && (
+      {!isCollapsed && isMenuOpen && (
         <div className="bg-background flex flex-col gap-1 px-2 py-2">
           {navigationItems.map(({ label, href, Icon, width, height }) => (
             <Link

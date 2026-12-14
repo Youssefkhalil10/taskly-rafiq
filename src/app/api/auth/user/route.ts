@@ -1,6 +1,5 @@
 import { getAuthConfig } from "@/lib/auth/config";
 import { getAccessToken } from "@/lib/auth/getAccessToken";
-import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
 export async function GET() {
   try {
