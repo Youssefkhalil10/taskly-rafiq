@@ -11,10 +11,12 @@ import { useParams, usePathname } from "next/navigation";
 
 type ProjectNavigationProps = {
   isCollapsed: boolean;
+  onMenuClose: () => void;
 };
 
 export default function ProjectNavigation({
   isCollapsed,
+  onMenuClose,
 }: ProjectNavigationProps) {
   const { projectId } = useParams<{ projectId?: string }>();
   const pathName = usePathname();
@@ -102,12 +104,12 @@ export default function ProjectNavigation({
       </div>
 
       {!isCollapsed && (
-        <div className="bg-background flex flex-col">
+        <div className="bg-background flex flex-col gap-1 px-2 py-2">
           {navigationItems.map(({ label, href, Icon, width, height }) => (
             <Link
               key={label}
               href={href}
-              className={`flex items-center gap-3 rounded-md px-3 py-2 ${
+              className={`flex w-full items-center gap-3 rounded-xl px-3 py-2 ${
                 pathName === href ? "bg-palette-002" : ""
               }`}
             >

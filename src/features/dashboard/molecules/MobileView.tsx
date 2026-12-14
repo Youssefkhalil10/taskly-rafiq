@@ -26,6 +26,7 @@ export default function MobileView({ isMenuOpen }: MobileViewProps) {
       {!projectId || isAddProjectPage ? (
         <Link
           href="/project"
+
           className="text-primary flex flex-1 flex-col items-center justify-center px-1 py-2"
         >
           <div className="flex h-5 items-center justify-center">

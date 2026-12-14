@@ -11,7 +11,7 @@ import { Project } from "../types/project";
 export default function Content() {
   const [projects, setProjects] = useState<Project[]>([]);
   const [error, setError] = useState(false);
-  const [isLoading, setIsLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
     let isActive = true;
@@ -42,16 +42,21 @@ export default function Content() {
 
   return (
     <div className="flex flex-1 flex-col overflow-y-auto">
-      <ProjectHeader isLoading={isLoading} />
-
       {isLoading ? (
-        <LoadingProjects />
+        <>
+          <ProjectHeader isLoading={isLoading} />
+          <LoadingProjects />
+        </>
       ) : error ? (
         <ErrorPage />
       ) : projects.length === 0 ? (
         <ProjectsEmpty />
       ) : (
-        <ProjectList projects={projects} />
+        <>
+          <ProjectHeader isLoading={isLoading} />
+
+          <ProjectList projects={projects} />
+        </>
       )}
     </div>
   );

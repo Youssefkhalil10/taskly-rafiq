@@ -10,6 +10,7 @@ import {
 } from "../schemas/addProjectSchema";
 import { useState } from "react";
 import { toast } from "sonner";
+import { useRouter } from "next/navigation";
 export default function AddForm() {
   const {
     register,
@@ -26,6 +27,7 @@ export default function AddForm() {
   });
   const [error, setError] = useState("");
   const description = watch("description");
+  const router = useRouter();
   async function onSubmit(formValues: AddProjectValues) {
     setError("");
     try {
@@ -46,6 +48,7 @@ export default function AddForm() {
 
       reset();
       toast.success("Successfully created project!");
+      router.push("/project");
     } catch {
       setError("something went wrong, please try again.");
     }

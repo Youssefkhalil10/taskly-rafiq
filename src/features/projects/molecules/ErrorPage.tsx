@@ -1,7 +1,8 @@
+import Error from "@/assets/Error.svg";
 export default function ErrorPage() {
   return (
     <div className="mt-70 text-center">
-      <div>{/* <ErrorIcon width={20} height={18} /> */}</div>
+      <div className="flex justify-center">{<Error />}</div>
       <div>
         <h4 className="text-primary text-heading-h3 mt-6 mb-2">
           Something went wrong
@@ -12,7 +13,7 @@ export default function ErrorPage() {
         </p>
       </div>
       <div className="mx-auto w-50">
-        <button className="bg-primary text-label-large w-full rounded-md px-6 py-3 text-white">
+        <button className="bg-primary text-label-large w-full rounded-md px-6 py-3 text-white hover:cursor-pointer">
           Retry Connection
         </button>
       </div>

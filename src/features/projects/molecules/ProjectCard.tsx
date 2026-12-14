@@ -8,22 +8,14 @@ type ProjectCardProps = {
   title: string;
   description: string;
   id: string;
+  created_at: string;
 };
-
-const today = new Date();
-
-const formattedDate = today
-  .toLocaleDateString("en-GB", {
-    day: "2-digit",
-    month: "short",
-    year: "numeric",
-  })
-  .toUpperCase();
 
 export default function ProjectCard({
   title,
   description,
   id,
+  created_at,
 }: ProjectCardProps) {
   return (
     <div className="bg-background border-palette-021-20 h-full min-w-0 rounded-md border">
@@ -84,7 +76,7 @@ export default function ProjectCard({
           <p className="text-palette-007 text-label-medium-2">CREATED AT</p>
 
           <p className="text-palette-001 text-body-medium-3 whitespace-nowrap">
-            {formattedDate}
+            {new Date(created_at).toLocaleDateString("en-GB")}
           </p>
         </div>
       </div>

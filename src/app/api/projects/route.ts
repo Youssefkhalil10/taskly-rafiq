@@ -1,13 +1,12 @@
 import { addProjectSchema } from "@/features/projects/add-project/schemas/addProjectSchema";
+import { projectsResponseSchema } from "@/features/projects/schemas/projectResponseSchema";
 import { getAuthConfig } from "@/lib/auth/config";
-import { cookies } from "next/headers";
+import { getAccessToken } from "@/lib/auth/getAccessToken";
 import { NextResponse } from "next/server";
 import z from "zod";
-
 export async function GET() {
   try {
-    const cookieStore = await cookies();
-    const accessToken = cookieStore.get("taskly_access_token")?.value;
+    const accessToken = await getAccessToken();
 
     if (!accessToken) {
       return NextResponse.json(
@@ -44,6 +43,14 @@ export async function GET() {
     }
 
     const projects = await projectsResponse.json();
+    const validation = projectsResponseSchema.safeParse(projects);
+
+    if (!validation.success) {
+      return NextResponse.json(
+        { message: "Invalid projects response" },
+        { status: 502 },
+      );
+    }
 
     return NextResponse.json({
       projects,
@@ -83,8 +90,7 @@ export async function POST(request: Request) {
 
     const { name, description } = validation.data;
 
-    const cookieStore = await cookies();
-    const accessToken = cookieStore.get("taskly_access_token")?.value;
+    const accessToken = await getAccessToken();
 
     if (!accessToken) {
       return NextResponse.json(

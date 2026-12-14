@@ -17,6 +17,7 @@ export default function ProjectList({ projects }: ProjectListProps) {
             id={project.id}
             title={project.name}
             description={project.description}
+            created_at={project.created_at}
           />
         ))}
         <AddProject />
