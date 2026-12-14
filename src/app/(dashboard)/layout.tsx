@@ -1,5 +1,7 @@
 import DashboardTemplate from "@/features/dashboard/templates/DashboardTemplate";
+import { userData } from "@/lib/auth/getUserData";
 
-export default function DashboardLayout({ children }: LayoutProps<"/">) {
-  return <DashboardTemplate>{children}</DashboardTemplate>;
+export default async function DashboardLayout({ children }: LayoutProps<"/">) {
+  const user = await userData();
+  return <DashboardTemplate user={user}>{children}</DashboardTemplate>;
 }

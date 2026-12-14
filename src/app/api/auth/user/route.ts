@@ -1,11 +1,10 @@
 import { getAuthConfig } from "@/lib/auth/config";
+import { getAccessToken } from "@/lib/auth/getAccessToken";
 import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
-
 export async function GET() {
   try {
-    const cookieStore = await cookies();
-    const accessToken = cookieStore.get("taskly_access_token")?.value;
+    const accessToken = await getAccessToken();
 
     if (!accessToken) {
       return NextResponse.json(

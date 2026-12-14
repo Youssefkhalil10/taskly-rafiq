@@ -1,33 +1,15 @@
-"use client";
 import Burger from "@/assets/Burger.svg";
-import { useEffect, useState } from "react";
 
 type NavbarProps = {
   isMenuOpen: boolean;
   onMenuClick: () => void;
+  user: {
+    name: string;
+    job_title: string;
+  } | null;
 };
 
-export default function Navbar({ onMenuClick, isMenuOpen }: NavbarProps) {
-  const [fullName, setFullName] = useState("");
-  const [jobTitle, setJobTitle] = useState("");
-  useEffect(() => {
-    async function getUserData() {
-      try {
-        const response = await fetch("/api/auth/user");
-        const data = await response.json();
-        if (!response.ok) {
-          return;
-        }
-        setFullName(data.user.name);
-        setJobTitle(data.user.job_title);
-      } catch {
-        return;
-      }
-    }
-
-    getUserData();
-  }, []);
-
+export default function Navbar({ onMenuClick, isMenuOpen, user }: NavbarProps) {
   function getInitials(name: string) {
     const words = name.trim().split(/\s+/);
 
@@ -50,14 +32,14 @@ export default function Navbar({ onMenuClick, isMenuOpen }: NavbarProps) {
             <h3 className="text-heading-h3 text-primary">TASKLY</h3>
           </div>
           <div className="hidden sm:block">
-            <h2 className="text-label-medium text-primary">{fullName}</h2>
+            <h2 className="text-label-medium text-primary">{user?.name}</h2>
             <p className="text-primary text-label-medium-2 text-right">
-              {jobTitle}
+              {user?.job_title || ""}
             </p>
           </div>
 
-          <div className="bg-primary text-label-large text-background rounded-xl p-3">
-            {getInitials(fullName)}
+          <div className="bg-primary text-label-large text-background size-12 shrink-0 rounded-xl p-3">
+            {getInitials(user?.name ?? "")}
           </div>
         </div>
       )}

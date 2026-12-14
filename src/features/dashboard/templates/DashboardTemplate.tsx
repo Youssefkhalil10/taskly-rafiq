@@ -8,10 +8,15 @@ import MobileView from "../molecules/MobileView";
 
 type DashboardTemplateProps = {
   children: React.ReactNode;
+  user: {
+    name: string;
+    job_title: string;
+  } | null;
 };
 
 export default function DashboardTemplate({
   children,
+  user,
 }: DashboardTemplateProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
@@ -27,7 +32,11 @@ export default function DashboardTemplate({
       <Sidebar isMenuOpen={isMenuOpen} onMenuClick={closeMenu} />
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <Navbar isMenuOpen={isMenuOpen} onMenuClick={handleMenuClick} />
+        <Navbar
+          isMenuOpen={isMenuOpen}
+          onMenuClick={handleMenuClick}
+          user={user}
+        />
 
         <main className="min-h-0 flex-1 overflow-y-auto">{children}</main>
 
