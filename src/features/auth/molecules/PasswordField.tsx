@@ -34,7 +34,7 @@ export default function PasswordField<T extends FieldValues>({
         />
 
         <button
-          className="absolute top-1/2 right-6 mt-1 -translate-y-1/2 cursor-pointer sm:right-3"
+          className="absolute top-[40%] right-6 mt-1 -translate-y-1/2 cursor-pointer sm:right-3"
           type="button"
           onClick={() => setShowPassword(!showPassword)}
           aria-label={showPassword ? "hide-password" : "show-password"}

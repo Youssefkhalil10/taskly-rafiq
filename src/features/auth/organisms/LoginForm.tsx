@@ -95,7 +95,7 @@ export default function LoginForm() {
           </div>
 
           <Link
-            href="/forgetpassword"
+            href="/forget-password"
             className="text-primary text-body-medium-3"
           >
             Forget Password?
