@@ -1,29 +1,29 @@
-## Weekly Submission — Week [2]
+## Weekly Submission — Week [3]
 
 ### 1. Submission Summary
 
-- Implemented authentication features using Supabase
-- Built the main application layout with Navbar, Sidebar, and mobile navigation
-- Added reusable UI components and form validation.
+- Handle LogOut and Create ProjectList Page.
+- Create New Project and Handle Error
+- Handle Active Project Visibility and Responsive Design
 
 ### 2. Completed Tasks
 
-| Task ID | Task title                                  | Status    |
-| ------- | ------------------------------------------- | --------- |
-| TASK-01 | [Sign-Up]                                   | Completed |
-| TASK-02 | [Log-In]                                    | Completed |
-| TASK-03 | [Layout-Navbar,Sidebar & Mobile Navigation] | Completed |
+| Task ID | Task title                                               | Status    |
+| ------- | -------------------------------------------------------- | --------- |
+| TASK-01 | [Handle LogOut and Create ProjectList Page]              | Completed |
+| TASK-02 | [Create New Project and Handle Error]                    | Completed |
+| TASK-03 | [Handle Active Project Visibility and Responsive Design] | Completed |
 
 ### 3. Task Demonstrations — Jam.dev
 
 Add one Jam.dev recording for every completed task. Each recording should show the feature working, the main user flow, and relevant edge cases.
 https://chromewebstore.google.com/detail/jam/iohjgamcilhbgmhbnllfolmkmmekfmci
 
-| Task ID | Task title                                  | Jam.dev recording                                        |
-| ------- | ------------------------------------------- | -------------------------------------------------------- |
-| TASK-01 | [Sign-Up]                                   | [https://jam.dev/c/8dbb2664-25ae-4d73-bd1f-1276010cf086] |
-| TASK-02 | [Log-In]                                    | [https://jam.dev/c/e6c11740-1438-4455-8260-1d31dae638c8] |
-| TASK-03 | [Layout-Navbar,Sidebar & Mobile Navigation] | [https://jam.dev/c/f8301614-738f-41ed-aad2-1e3f6067a7e7] |
+| Task ID | Task title                                               | Jam.dev recording                                        |
+| ------- | -------------------------------------------------------- | -------------------------------------------------------- |
+| TASK-01 | [Handle LogOut and Create ProjectList Page]              | [https://jam.dev/c/63ed1b18-3d5a-4fce-a5f5-6cc6affe236f] |
+| TASK-02 | [Create New Project and Handle Error]                    | [https://jam.dev/c/3176fb60-fe5b-4e39-bab3-42aa6264d234] |
+| TASK-03 | [Handle Active Project Visibility and Responsive Design] | [https://jam.dev/c/d706fa67-4d11-4500-8bbb-354ea9980a77] |
 
 **Recording checklist**
 
@@ -36,9 +36,8 @@ https://chromewebstore.google.com/detail/jam/iohjgamcilhbgmhbnllfolmkmmekfmci
 
 **Main Components & Features**
 
-- Implemented authentication pages including Sign Up, Login, Forgot Password, and Reset Password.
-- Built the main application layout using Navbar and Sidebar components.
-- Added user information display in the Navbar using Supabase user metadata.
+- Implemented ProjectList pages and Create New Project Page
+- Handle Error Form in Create New Page and add Toast for success.
 - Implemented Logout functionality.
 
 **Technical Decisions**
@@ -106,18 +105,13 @@ Explain how you tested the implementation. Mention any scenarios that need speci
 ### 7. Challenges, Questions & Mentor Feedback
 
 - **Challenges / blockers:** Faced difficulties understanding Supabase session management and cookie handling
-- **Questions:** Is using Next.js Layouts for route protection the recommended approach?
+- **Questions:** The Error Network Icon there is a problem in a path , render error every time i use it so this line of code comment it.
 - **Areas where I want feedback:** Suggestions for improving TypeScript usage and code quality
 
 ### 8. Self-review
 
 I reviewed the implemented features and overall layout. Most of the implementation is working as expected.
 
-One small detail remains in the mobile view: I still need to adjust the spacing between the Logout button and the other navigation icons.
-
-Everything else is mostly complete and working as expected.
-
 ---
 
 > By submitting this PR, I confirm that I reviewed the changes and that the checklist above accurately reflects the current state of my work.
-> 

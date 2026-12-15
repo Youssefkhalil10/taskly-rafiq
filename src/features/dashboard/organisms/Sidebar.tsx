@@ -13,7 +13,7 @@ export default function Sidebar({ isMenuOpen, onMenuClick }: SidebarProps) {
   const [isCollapsed, setIscollapsed] = useState(false);
   return (
     <div
-      className={`${isMenuOpen ? "flex" : "hidden"} text-body-medium bg-palette-003 sh-full flex-col px-3 sm:flex`}
+      className={` ${isMenuOpen ? "fixed inset-0 z-50 flex w-full" : "hidden"} text-body-medium bg-palette-003 h-dvh flex-col px-3 sm:static sm:z-auto sm:flex sm:h-auto ${isCollapsed ? "sm:w-20" : "sm:w-64"}`}
     >
       <div className="flex">
         <Brand isCollapsed={isCollapsed} />
@@ -24,10 +24,16 @@ export default function Sidebar({ isMenuOpen, onMenuClick }: SidebarProps) {
         )}
       </div>
 
-      <MainNavigation isCollapsed={isCollapsed} />
+      <MainNavigation isCollapsed={isCollapsed} onMenuClose={onMenuClick} />
 
-      <div className={`flex flex-1 flex-col justify-between`}>
-        <ProjectNavigation isCollapsed={isCollapsed} />
+      <div className="flex flex-1 flex-col justify-between">
+        <div className="min-h-50">
+          <ProjectNavigation
+            isCollapsed={isCollapsed}
+            onMenuClose={onMenuClick}
+          />
+        </div>
+
         <SidebarActions
           isCollapsed={isCollapsed}
           onToggle={() => setIscollapsed(!isCollapsed)}

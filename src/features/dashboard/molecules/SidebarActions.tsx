@@ -49,7 +49,11 @@ export default function SidebarActions({
           {!isCollapsed && <span>Collapse</span>}
         </button>
       </div>
-      <div className={"flex items-center gap-3 rounded-md px-3 py-2.5"}>
+      <div
+        className={
+          "flex items-center gap-3 rounded-md px-3 py-2.5 hover:cursor-pointer"
+        }
+      >
         <LogOut width={18} height={18} />
         {!isCollapsed && (
           <button onClick={logOut} className="hover:cursor-pointer">

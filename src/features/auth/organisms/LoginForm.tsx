@@ -36,7 +36,8 @@ export default function LoginForm() {
       });
 
       if (!response.ok) {
-        setErrorForm("Login faild");
+        const errorData = await response.json();
+        setErrorForm(errorData.message);
         return;
       }
       router.push("/project");
@@ -102,7 +103,9 @@ export default function LoginForm() {
         </div>
 
         <div className="mt-6 text-center hover:cursor-pointer">
-          <Button>{isSubmitting ? "Logging in..." : "Log in"}</Button>
+          <Button disabled={isSubmitting}>
+            {isSubmitting ? "Logging in..." : "Log in"}
+          </Button>
         </div>
 
         <div className="mt-4 text-center">
