@@ -1,0 +1,63 @@
+"use client";
+import { useState } from "react";
+import AddFormHeader from "../../components/shared/AddFormHeader";
+import AddFormFields from "../../components/shared/AddFormFields";
+import { useForm } from "react-hook-form";
+import { useRouter } from "next/navigation";
+import {
+  addProjectSchema,
+  AddProjectValues,
+} from "../schemas/addProjectSchema";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { toast } from "sonner";
+import ProTip from "../molecules/ProTip";
+
+export default function EditForm() {
+  const {
+    register,
+    handleSubmit,
+    reset,
+    watch,
+    formState: { errors, isSubmitting },
+  } = useForm<AddProjectValues>({
+    resolver: zodResolver(addProjectSchema),
+    defaultValues: {
+      name: "",
+      description: "",
+    },
+  });
+  const [error, setError] = useState("");
+  const description = watch("description");
+  const router = useRouter();
+  async function onSubmit(formValues: AddProjectValues) {
+    setError("");
+  }
+  return (
+    <div className="mt-10 flex w-full justify-center px-0 sm:px-8">
+      <form
+        onSubmit={handleSubmit(onSubmit)}
+        className="bg-background h-fit w-full max-w-2xl rounded-lg"
+      >
+        <AddFormHeader title="Edit" />
+
+        <div className="flex-1 px-4 sm:px-8">
+          <AddFormFields
+            description={description}
+            register={register}
+            errors={errors}
+            isSubmitting={isSubmitting}
+            title="Edit"
+          />
+        </div>
+
+        {error && (
+          <p className="text-status-error text-body-small mt-8 mb-10 text-center">
+            Failed To Edit Project, Try Again Later
+          </p>
+        )}
+
+        <ProTip />
+      </form>
+    </div>
+  );
+}

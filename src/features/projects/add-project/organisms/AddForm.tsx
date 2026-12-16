@@ -1,6 +1,6 @@
 "use client";
-import AddFormHeader from "../molecules/AddFormHeader";
-import AddFormFields from "../molecules/AddFormFields";
+import AddFormHeader from "../../components/shared/AddFormHeader";
+import AddFormFields from "../../components/shared/AddFormFields";
 import ProTip from "../molecules/ProTip";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -11,6 +11,8 @@ import {
 import { useState } from "react";
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";
+import { creatProject } from "../../logic/createProject";
+
 export default function AddForm() {
   const {
     register,
@@ -31,26 +33,17 @@ export default function AddForm() {
   async function onSubmit(formValues: AddProjectValues) {
     setError("");
     try {
-      const response = await fetch("/api/projects", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(formValues),
-      });
-
-      const result = await response.json();
-
-      if (!response.ok) {
-        setError(result?.message || "Failed to create project.");
-        return;
-      }
+      await creatProject(formValues);
 
       reset();
       toast.success("Successfully created project!");
       router.push("/project");
-    } catch {
-      setError("something went wrong, please try again.");
+    } catch (error) {
+      setError(
+        error instanceof Error
+          ? error.message
+          : "Something went wrong, please try again.",
+      );
     }
   }
   return (
@@ -59,7 +52,7 @@ export default function AddForm() {
         onSubmit={handleSubmit(onSubmit)}
         className="bg-background h-fit w-full max-w-2xl rounded-lg"
       >
-        <AddFormHeader />
+        <AddFormHeader title="Initialize New" />
 
         <div className="flex-1 px-4 sm:px-8">
           <AddFormFields
@@ -67,6 +60,7 @@ export default function AddForm() {
             register={register}
             errors={errors}
             isSubmitting={isSubmitting}
+            title="Add"
           />
         </div>
 
