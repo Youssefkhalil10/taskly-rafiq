@@ -5,10 +5,56 @@ import { useForm } from "react-hook-form";
 import ForgetBack from "@/assets/ForgetBack.svg";
 import Link from "next/link";
 import SuccessForm from "../molecules/SuccessForm";
+import {
+  forgetPasswordSchema,
+  ForgetPasswordValues,
+} from "../schemas/forgetPassword";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { forgetPassword } from "../logic/forgetPassword";
+import { useEffect, useState } from "react";
 export default function ForgetForm() {
-  const { register } = useForm();
+  const {
+    register,
+    handleSubmit,
+    formState: { errors, isSubmitting },
+  } = useForm<ForgetPasswordValues>({
+    resolver: zodResolver(forgetPasswordSchema),
+    defaultValues: {
+      email: "",
+    },
+  });
+  const [error, setError] = useState(false);
+  const [isSuccess, setIsSuccess] = useState(false);
+  const [remainTime, setRemainTime] = useState(0);
+
+  async function onSubmit(formValues: ForgetPasswordValues) {
+    try {
+      await forgetPassword(formValues);
+      setIsSuccess(true);
+      setError(false);
+      setRemainTime(300);
+    } catch {
+      setError(true);
+    }
+  }
+  useEffect(() => {
+    if (!isSuccess || remainTime <= 0) return;
+
+    const timer = setTimeout(() => {
+      setRemainTime((prev) => prev - 1);
+    }, 1000);
+    return () => clearTimeout(timer);
+  }, [isSuccess, remainTime]);
+
+  const mins = Math.floor(remainTime / 60);
+  const secs = remainTime % 60;
+
+  const time = `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
   return (
-    <form className="ml-2 h-fit w-auto md:w-md">
+    <form
+      onSubmit={handleSubmit(onSubmit)}
+      className="ml-2 h-fit w-auto md:w-md"
+    >
       <div className="mt-5 mb-8 gap-1.5 text-center md:text-start">
         <h2 className="text-primary text-heading-h1 mb-2">Forget Password?</h2>
         <p className="text-palette-001 text-body-medium-2">
@@ -24,14 +70,30 @@ export default function ForgetForm() {
             type="email"
             name="email"
             register={register}
+            error={errors.email?.message}
           />
         </span>
 
         <div className="flex flex-col-reverse md:block">
           <div className="mt-2 mb-2 md:mt-6 md:mb-6">
-            <Button type="submit">Send Reset Link</Button>
+            <Button
+              disabled={isSubmitting || (isSuccess && remainTime > 0)}
+              type="submit"
+              className="disabled:from-[#94A3B8] disabled:to-[#94A3B8]"
+            >
+              {isSubmitting
+                ? "Sending..."
+                : isSuccess
+                  ? "Resend"
+                  : "Send Reset Link"}
+            </Button>
           </div>
-          <SuccessForm />
+          {isSuccess && <SuccessForm time={time} remainTime={remainTime} />}
+          {error && (
+            <p className="text-status-error text-body-small mt-2">
+              Something went wrong. Please try again.
+            </p>
+          )}
         </div>
 
         <div>

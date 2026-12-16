@@ -1,5 +1,10 @@
 import SuccessState from "@/assets/Success_State.svg";
-export default function SuccessForm() {
+
+type SuccessFormProps = {
+  time: string;
+  remainTime: number;
+};
+export default function SuccessForm({ time, remainTime }: SuccessFormProps) {
   return (
     <div className="bg-palette-054-30 mt-2 mb-1 rounded-sm p-4 md:mt-0 md:mb-6">
       <div className="flex gap-3">
@@ -18,7 +23,9 @@ export default function SuccessForm() {
         <span className="text-palette-056-60 text-caption mt-3">
           Didn&apos;t receive email?
         </span>
-        <span className="text-primary text-caption mt-3">Resend in 05:00</span>
+        <span className="text-primary text-caption mt-3">
+          {remainTime > 0 ? `Resend in ${time}` : `You can resend now`}
+        </span>
       </div>
     </div>
   );
