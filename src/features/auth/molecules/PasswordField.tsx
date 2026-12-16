@@ -13,17 +13,19 @@ type PasswordFieldProps<T extends FieldValues> = {
   error?: string;
   register: UseFormRegister<T>;
   name: FieldPathByValue<T, string>;
+  title?: string;
 };
 export default function PasswordField<T extends FieldValues>({
   error,
   register,
   name,
+  title,
 }: PasswordFieldProps<T>) {
   const [showPassword, setShowPassword] = useState(false);
   return (
     <div className="order-1 w-full">
       <label htmlFor="password" className="text-palette-012 text-caption gap-1">
-        Password
+        {title} Password
       </label>
       <div className="relative w-full">
         <Input

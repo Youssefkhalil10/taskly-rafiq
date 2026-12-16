@@ -26,10 +26,12 @@ export default function ForgetForm() {
   const [error, setError] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
   const [remainTime, setRemainTime] = useState(0);
+  const [attemp, setAttemp] = useState(0);
 
   async function onSubmit(formValues: ForgetPasswordValues) {
     try {
       await forgetPassword(formValues);
+      setAttemp((prev) => prev + 1);
       setIsSuccess(true);
       setError(false);
       setRemainTime(300);
@@ -77,7 +79,9 @@ export default function ForgetForm() {
         <div className="flex flex-col-reverse md:block">
           <div className="mt-2 mb-2 md:mt-6 md:mb-6">
             <Button
-              disabled={isSubmitting || (isSuccess && remainTime > 0)}
+              disabled={
+                isSubmitting || (isSuccess && remainTime > 0) || attemp >= 3
+              }
               type="submit"
               className="disabled:from-[#94A3B8] disabled:to-[#94A3B8]"
             >
