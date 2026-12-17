@@ -177,8 +177,8 @@ export default function ResetForm() {
           )}
           {isSuccess && (
             <p className="text-status-success text-body-small mt-3">
-              Password updated successfully. Redirecting to login in {remain}{" "}
-              seconds...
+              Your password has been updated successfully. You can now log in{" "}
+              {remain} seconds...
             </p>
           )}
         </div>

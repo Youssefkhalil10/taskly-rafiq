@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import AddFormHeader from "../../components/shared/AddFormHeader";
 import AddFormFields from "../../components/shared/AddFormFields";
 import { useForm } from "react-hook-form";
@@ -7,11 +7,11 @@ import { useRouter } from "next/navigation";
 import {
   addProjectSchema,
   AddProjectValues,
-} from "../schemas/addProjectSchema";
+} from "../../add-project/schemas/addProjectSchema";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { toast } from "sonner";
-import ProTip from "../molecules/ProTip";
-
+import ProTip from "../../add-project/molecules/ProTip";
+import { useProject } from "@/context/ProjectContext";
 export default function EditForm() {
   const {
     register,
@@ -26,12 +26,23 @@ export default function EditForm() {
       description: "",
     },
   });
+  const { isLoading, currentProject } = useProject();
+
   const [error, setError] = useState("");
   const description = watch("description");
   const router = useRouter();
   async function onSubmit(formValues: AddProjectValues) {
     setError("");
   }
+
+  useEffect(() => {
+    if (currentProject && !isLoading) {
+      reset({
+        name: currentProject.name,
+        description: currentProject.description ?? "",
+      });
+    }
+  }, [reset, currentProject, isLoading]);
   return (
     <div className="mt-10 flex w-full justify-center px-0 sm:px-8">
       <form
