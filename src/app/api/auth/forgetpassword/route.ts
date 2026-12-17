@@ -11,9 +11,13 @@ export async function POST(request: Request) {
         { status: 400 },
       );
     }
-
     const { baseUrl, apiKey } = getAuthConfig();
-    const response = await fetch(`${baseUrl}/auth/v1/recover`, {
+    const redirectURL = new URL(`${baseUrl}/auth/v1/recover`);
+    redirectURL.searchParams.set(
+      "redirect_to",
+      "http://localhost:3000/reset-password",
+    );
+    const response = await fetch(redirectURL, {
       method: "POST",
       headers: {
         apikey: apiKey,

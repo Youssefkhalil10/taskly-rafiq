@@ -5,13 +5,15 @@ import { useForm, useWatch } from "react-hook-form";
 import ForgetBack from "@/assets/ForgetBack.svg";
 import Link from "next/link";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import PasswordField from "../molecules/PasswordField";
 import {
   resetPasswordSchema,
   resetPasswordValues,
 } from "../schemas/resetPassword";
 import RequirePassword from "../molecules/RequirePassword";
+import { resetPassword } from "../logic/resetPassword";
+import { useRouter } from "next/navigation";
 export default function ResetForm() {
   const {
     register,
@@ -26,8 +28,76 @@ export default function ResetForm() {
   });
   const [error, setError] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
+  const [isRecoveryLoading, setIsRecoveryLoading] = useState(true);
+  const [isRecoveryReady, setIsRecoveryReady] = useState(false);
+  const [remain, setRemain] = useState(0);
+  const router = useRouter();
 
-  async function onSubmit(formValues: resetPasswordValues) {}
+  useEffect(() => {
+    if (!isSuccess) return;
+
+    if (remain === 0) {
+      router.replace("/login");
+      return;
+    }
+    const timer = setTimeout(() => {
+      setRemain((prev) => prev - 1);
+    }, 1000);
+    return () => clearTimeout(timer);
+  }, [isSuccess, remain, router]);
+  useEffect(() => {
+    async function handleRecoverySession() {
+      const hash = window.location.hash;
+
+      if (!hash) return;
+
+      const params = new URLSearchParams(hash.slice(1));
+
+      const accessToken = params.get("access_token");
+      const type = params.get("type");
+
+      if (!accessToken || type !== "recovery") {
+        setError(true);
+        return;
+      }
+
+      try {
+        const response = await fetch("/api/auth/recovery-session", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ accessToken }),
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+          throw new Error(result.message);
+        }
+
+        window.history.replaceState(null, "", window.location.pathname);
+        setIsRecoveryReady(true);
+        setError(false);
+      } catch {
+        setError(true);
+      } finally {
+        setIsRecoveryLoading(false);
+      }
+    }
+
+    handleRecoverySession();
+  }, []);
+  async function onSubmit(formValues: resetPasswordValues) {
+    try {
+      setError(false);
+      await resetPassword(formValues);
+      setIsSuccess(true);
+      setRemain(3);
+    } catch {
+      setError(true);
+    }
+  }
 
   const passwordValue =
     useWatch({
@@ -84,16 +154,31 @@ export default function ResetForm() {
         <div className="flex flex-col-reverse md:block">
           <div className="mt-2 mb-2 md:mt-6 md:mb-6">
             <Button
-              disabled={isSubmitting}
+              disabled={
+                isSubmitting ||
+                isRecoveryLoading ||
+                !isRecoveryReady ||
+                isSuccess
+              }
               type="submit"
               className="disabled:from-[#94A3B8] disabled:to-[#94A3B8]"
             >
-              {isSubmitting ? "Updating..." : "Update Password"}
+              {isRecoveryLoading
+                ? "Verifying..."
+                : isSubmitting
+                  ? "Updating..."
+                  : "Update Password"}
             </Button>
           </div>
           {error && (
             <p className="text-status-error text-body-small mt-2">
               Something went wrong. Please try again.
+            </p>
+          )}
+          {isSuccess && (
+            <p className="text-status-success text-body-small mt-3">
+              Password updated successfully. Redirecting to login in {remain}{" "}
+              seconds...
             </p>
           )}
         </div>
