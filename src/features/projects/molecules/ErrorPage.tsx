@@ -1,8 +1,9 @@
 import Error from "@/assets/Error.svg";
 type ErrorPageProps = {
   onRetry: () => void;
+  title?: string;
 };
-export default function ErrorPage({ onRetry }: ErrorPageProps) {
+export default function ErrorPage({ onRetry, title }: ErrorPageProps) {
   return (
     <div className="mt-70 text-center">
       <div className="flex justify-center">{<Error />}</div>
@@ -12,7 +13,8 @@ export default function ErrorPage({ onRetry }: ErrorPageProps) {
         </h4>
         <p className="text-palette-001 text-body-large mb-6">
           We&apos;re having trouble retrieving your <br />
-          projects right now. Please try <br /> again in a moment.
+          {title ? title : "projects"} right now. Please try <br /> again in a
+          moment.
         </p>
       </div>
       <div className="mx-auto w-50">
