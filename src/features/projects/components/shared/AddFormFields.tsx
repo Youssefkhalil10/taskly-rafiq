@@ -9,6 +9,7 @@ type AddFormFieldsProps = {
   isSubmitting: boolean;
   description: string;
   title: string;
+  type?: string;
 };
 export default function AddFormFields({
   register,
@@ -16,6 +17,7 @@ export default function AddFormFields({
   isSubmitting,
   description,
   title,
+  type,
 }: AddFormFieldsProps) {
   return (
     <>
@@ -74,7 +76,7 @@ export default function AddFormFields({
           href={"/project"}
           className="w-full rounded-lg py-3 hover:cursor-pointer sm:w-auto"
         >
-          Back
+          {type ? type : "Back"}
         </Link>
 
         <button

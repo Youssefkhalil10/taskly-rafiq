@@ -20,8 +20,10 @@ const projectContext = createContext<projectContextType | null>(null);
 
 function ProjectProvider({ children }: projectProviderProps) {
   const { projectId } = useParams<{ projectId?: string }>();
-  const [isLoading, setIsLoading] = useState(false);
   const [currentProject, setCurrentProject] = useState<Project | null>(null);
+  const [loadedProjectId, setLoadedProjectId] = useState<string | undefined>(
+    undefined,
+  );
 
   useEffect(() => {
     if (!projectId) return;
@@ -36,14 +38,17 @@ function ProjectProvider({ children }: projectProviderProps) {
       } catch {
         setCurrentProject(null);
       } finally {
-        setIsLoading(false);
+        setLoadedProjectId(projectId);
       }
     }
     getCurrentProject();
   }, [projectId]);
   return (
     <projectContext.Provider
-      value={{ currentProject: projectId ? currentProject : null, isLoading }}
+      value={{
+        currentProject: loadedProjectId === projectId ? currentProject : null,
+        isLoading: Boolean(projectId) && loadedProjectId !== projectId,
+      }}
     >
       {children}
     </projectContext.Provider>

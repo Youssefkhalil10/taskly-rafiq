@@ -37,7 +37,7 @@ export default function AddProjectHeader({ title }: AddProjectHeaderProps) {
             <AddIcon width={3.7} height={6} />
           </span>
           <span className="text-palette-008-60 text-label-medium-2 ml-2">
-            {currentProject?.name}
+            {isLoading ? "Loading.." : currentProject?.name}
           </span>
           <span className="mt-1 ml-2">
             <AddIcon width={3.7} height={6} />

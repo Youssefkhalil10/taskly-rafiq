@@ -12,6 +12,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { toast } from "sonner";
 import ProTip from "../../add-project/molecules/ProTip";
 import { useProject } from "@/context/ProjectContext";
+import { updateProject } from "../logic/updateProject";
 export default function EditForm() {
   const {
     register,
@@ -32,7 +33,22 @@ export default function EditForm() {
   const description = watch("description");
   const router = useRouter();
   async function onSubmit(formValues: AddProjectValues) {
-    setError("");
+    try {
+      if (!currentProject?.id) {
+        throw new Error("Project ID not found");
+      }
+
+      await updateProject(formValues, currentProject.id);
+
+      toast.success("Project updated successfully");
+      router.push("/project");
+    } catch (error) {
+      toast.error(
+        error instanceof Error
+          ? `Failed to update project: ${error.message}`
+          : "Failed to update project",
+      );
+    }
   }
 
   useEffect(() => {
@@ -58,6 +74,7 @@ export default function EditForm() {
             errors={errors}
             isSubmitting={isSubmitting}
             title="Edit"
+            type="Cancel"
           />
         </div>
 

@@ -4,6 +4,7 @@ import { getAuthConfig } from "@/lib/auth/config";
 import { getAccessToken } from "@/lib/auth/getAccessToken";
 import { NextResponse } from "next/server";
 import z from "zod";
+
 export async function GET() {
   try {
     const accessToken = await getAccessToken();
@@ -132,6 +133,63 @@ export async function POST(request: Request) {
     return NextResponse.json(
       { message: "Project created successfully" },
       { status: 201 },
+    );
+  } catch {
+    return NextResponse.json(
+      { message: "Something went wrong" },
+      { status: 500 },
+    );
+  }
+}
+
+export async function PATCH(request: Request) {
+  try {
+    const { name, projectId, description } = await request.json();
+    const accessToken = await getAccessToken();
+    if (!accessToken) {
+      return NextResponse.json(
+        { message: "Not authenticated" },
+        { status: 401 },
+      );
+    }
+    if (
+      typeof name !== "string" ||
+      !name ||
+      typeof projectId !== "string" ||
+      !projectId
+    ) {
+      return NextResponse.json(
+        { message: "Invalid Project Data" },
+        { status: 400 },
+      );
+    }
+
+    const { baseUrl, apiKey } = getAuthConfig();
+    const response = await fetch(
+      `${baseUrl}/rest/v1/projects?id=eq.${projectId}`,
+      {
+        method: "PATCH",
+        headers: {
+          apikey: apiKey,
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${accessToken}`,
+        },
+        body: JSON.stringify({
+          name,
+          description,
+        }),
+        cache: "no-store",
+      },
+    );
+    if (!response.ok) {
+      return NextResponse.json(
+        { message: "Unable to Update Project Data, please try again" },
+        { status: 502 },
+      );
+    }
+    return NextResponse.json(
+      { message: "Project Data updated Successfully" },
+      { status: 200 },
     );
   } catch {
     return NextResponse.json(
