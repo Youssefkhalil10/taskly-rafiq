@@ -1,6 +1,6 @@
 import RequireIcon from "@/assets/requireIcon.svg";
 import { FieldErrors, UseFormRegister } from "react-hook-form";
-import { AddProjectValues } from "../schemas/addProjectSchema";
+import { AddProjectValues } from "../../add-project/schemas/addProjectSchema";
 import Link from "next/link";
 
 type AddFormFieldsProps = {
@@ -8,12 +8,16 @@ type AddFormFieldsProps = {
   errors: FieldErrors<AddProjectValues>;
   isSubmitting: boolean;
   description: string;
+  title: string;
+  type?: string;
 };
 export default function AddFormFields({
   register,
   errors,
   isSubmitting,
   description,
+  title,
+  type,
 }: AddFormFieldsProps) {
   return (
     <>
@@ -52,8 +56,8 @@ export default function AddFormFields({
             id="description"
             {...register("description")}
             disabled={isSubmitting}
-            className="bg-palette-002 text-body-large placeholder:text-body-large placeholder:text-palette-048/50 mt-2 h-37 w-full resize-none rounded-lg border border-gray-300 px-4 pt-3 outline-none"
-            placeholder="Enter project description..."
+            className="bg-palette-002 text-body-large placeholder:text-body-large placeholder:text-palette-048-50 mt-2 h-37 w-full resize-none rounded-lg border border-gray-300 px-4 pt-3 outline-none"
+            placeholder="Provide a high-level overview of the project's architectural objectives and key milestones..."
           />
 
           <span className="text-label-medium-2 text-palette-012 mt-1">
@@ -72,7 +76,7 @@ export default function AddFormFields({
           href={"/project"}
           className="w-full rounded-lg py-3 hover:cursor-pointer sm:w-auto"
         >
-          Back
+          {type ? type : "Back"}
         </Link>
 
         <button
@@ -80,7 +84,13 @@ export default function AddFormFields({
           disabled={isSubmitting}
           className="text-background bg-palette-058-20 text-label-medium w-full rounded-lg px-4 py-3 hover:cursor-pointer sm:w-40"
         >
-          {isSubmitting ? "Creating..." : "Create Project"}
+          {title === "Add"
+            ? isSubmitting
+              ? "Creating..."
+              : "Create Project"
+            : isSubmitting
+              ? "Editing..."
+              : "Save Changes"}
         </button>
       </div>
     </>

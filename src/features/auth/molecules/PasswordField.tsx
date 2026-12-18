@@ -13,17 +13,19 @@ type PasswordFieldProps<T extends FieldValues> = {
   error?: string;
   register: UseFormRegister<T>;
   name: FieldPathByValue<T, string>;
+  title?: string;
 };
 export default function PasswordField<T extends FieldValues>({
   error,
   register,
   name,
+  title,
 }: PasswordFieldProps<T>) {
   const [showPassword, setShowPassword] = useState(false);
   return (
     <div className="order-1 w-full">
       <label htmlFor="password" className="text-palette-012 text-caption gap-1">
-        Password
+        {title} Password
       </label>
       <div className="relative w-full">
         <Input
@@ -34,7 +36,7 @@ export default function PasswordField<T extends FieldValues>({
         />
 
         <button
-          className="absolute top-1/2 right-6 mt-1 -translate-y-1/2 cursor-pointer sm:right-3"
+          className="absolute top-[40%] right-6 mt-1 -translate-y-1/2 cursor-pointer sm:right-3"
           type="button"
           onClick={() => setShowPassword(!showPassword)}
           aria-label={showPassword ? "hide-password" : "show-password"}

@@ -1,11 +1,11 @@
 import React from "react";
-import AddProjectHeader from "../molecules/AddProjectHeader";
+import AddProjectHeader from "../../components/shared/AddProjectHeader";
 import AddForm from "../organisms/AddForm";
 
 export default function AddProjectPage() {
   return (
     <div>
-      <AddProjectHeader />
+      <AddProjectHeader title="Add New Project" />
       <AddForm />
     </div>
   );
