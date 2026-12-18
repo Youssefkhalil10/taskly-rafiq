@@ -2,7 +2,7 @@
 import AddFormHeader from "../../components/shared/AddFormHeader";
 import AddFormFields from "../../components/shared/AddFormFields";
 import ProTip from "../molecules/ProTip";
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
   addProjectSchema,
@@ -18,7 +18,7 @@ export default function AddForm() {
     register,
     handleSubmit,
     reset,
-    watch,
+    control,
     formState: { errors, isSubmitting },
   } = useForm<AddProjectValues>({
     resolver: zodResolver(addProjectSchema),
@@ -28,7 +28,10 @@ export default function AddForm() {
     },
   });
   const [error, setError] = useState("");
-  const description = watch("description");
+  const description = useWatch({
+    control,
+    name: "description",
+  });
   const router = useRouter();
   async function onSubmit(formValues: AddProjectValues) {
     setError("");

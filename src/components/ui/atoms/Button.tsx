@@ -16,7 +16,7 @@ export default function Button({
     <button
       type={type}
       disabled={disabled}
-      className={`text-label-large w-full rounded-md bg-gradient-to-r from-[#003D9B] to-[#0052CC] px-6 py-3 text-white hover:cursor-pointer disabled:cursor-not-allowed ${className}`}
+      className={`text-label-large w-full rounded-md bg-linear-to-r from-[#003D9B] to-[#0052CC] px-6 py-3 text-white hover:cursor-pointer disabled:cursor-not-allowed ${className}`}
     >
       {children}
     </button>

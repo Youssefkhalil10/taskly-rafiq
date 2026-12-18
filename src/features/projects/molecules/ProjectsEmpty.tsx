@@ -1,6 +1,3 @@
-import Project1 from "@/assets/project-1.svg";
-import Project2 from "@/assets/project-2.svg";
-import Project3 from "@/assets/project-3.svg";
 import Button from "@/components/ui/atoms/Button";
 import EmptyProject from "@/assets/EmptyProject.svg";
 import Link from "next/link";

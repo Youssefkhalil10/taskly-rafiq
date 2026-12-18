@@ -1,6 +1,5 @@
 "use client";
 import AddIcon from "@/assets/Addicon.svg";
-import Button from "@/components/ui/atoms/Button";
 import { useProject } from "@/context/ProjectContext";
 import Link from "next/link";
 import InviteMember from "@/assets/Invite Member.svg";
@@ -42,7 +41,7 @@ export default function MembersHeader({ title }: MembersHeaderProps) {
           ) : (
             <button
               type="button"
-              className="text-label-medium-2 md:text-label-large mt-3 w-full max-w-50 rounded-md bg-gradient-to-r from-[#003D9B] to-[#0052CC] px-3 py-3 text-white hover:cursor-pointer sm:px-4 md:px-6"
+              className="text-label-medium-2 md:text-label-large mt-3 w-full max-w-50 rounded-md bg-linear-to-r from-[#003D9B] to-[#0052CC] px-3 py-3 text-white hover:cursor-pointer sm:px-4 md:px-6"
             >
               <span className="flex items-center justify-center gap-1 whitespace-nowrap">
                 <InviteMember

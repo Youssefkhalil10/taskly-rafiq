@@ -26,7 +26,7 @@ export async function POST(request: Request) {
       body: JSON.stringify({ email }),
       cache: "no-store",
     });
-    const data = await response.json();
+
     if (!response.ok) {
       return NextResponse.json({ message: "Invalid email" }, { status: 401 });
     }

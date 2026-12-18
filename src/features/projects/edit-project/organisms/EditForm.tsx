@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import AddFormHeader from "../../components/shared/AddFormHeader";
 import AddFormFields from "../../components/shared/AddFormFields";
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 import { useRouter } from "next/navigation";
 import {
   addProjectSchema,
@@ -18,7 +18,7 @@ export default function EditForm() {
     register,
     handleSubmit,
     reset,
-    watch,
+    control,
     formState: { errors, isSubmitting },
   } = useForm<AddProjectValues>({
     resolver: zodResolver(addProjectSchema),
@@ -30,10 +30,14 @@ export default function EditForm() {
   const { isLoading, currentProject } = useProject();
 
   const [error, setError] = useState("");
-  const description = watch("description");
+  const description = useWatch({
+    control,
+    name: "description",
+  });
   const router = useRouter();
   async function onSubmit(formValues: AddProjectValues) {
     try {
+      setError("");
       if (!currentProject?.id) {
         throw new Error("Project ID not found");
       }
