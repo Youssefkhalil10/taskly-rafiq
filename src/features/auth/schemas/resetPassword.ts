@@ -5,6 +5,8 @@ export const resetPasswordSchema = z
     password: z
       .string()
       .min(8, "At least 8 characters")
+      .max(64, "The max length is 64")
+      .regex(/^\S*$/, "No whitespace allowed")
       .regex(/[A-Z]/, "One uppercase letter")
       .regex(/[a-z]/, "One lowercase letter")
       .regex(/[0-9]/, "One digit")

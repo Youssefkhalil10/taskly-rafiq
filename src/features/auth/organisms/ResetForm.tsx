@@ -114,7 +114,8 @@ export default function ResetForm() {
     /[a-z]/.test(passwordValue) &&
     /[0-9]/.test(passwordValue);
   const hasSpecialChar = /[!@#$%^&*]/.test(passwordValue);
-
+  const hasNoWhitespace =
+    passwordValue.length > 0 && /^\S*$/.test(passwordValue);
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="w-full">
       <div className="mt-4 gap-1.5 text-center md:text-start">
@@ -152,6 +153,7 @@ export default function ResetForm() {
             hasCharsAndNumber={hasCharsAndNumber}
             hasMinLength={hasMinLength}
             hasSpecialChar={hasSpecialChar}
+            hasNoWhitespace={hasNoWhitespace}
           />
         </div>
 
