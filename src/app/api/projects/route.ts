@@ -152,12 +152,11 @@ export async function PATCH(request: Request) {
         { status: 401 },
       );
     }
-    if (
-      typeof name !== "string" ||
-      !name ||
-      typeof projectId !== "string" ||
-      !projectId
-    ) {
+    const validation = addProjectSchema.safeParse({
+      name,
+      description,
+    });
+    if (!validation.success) {
       return NextResponse.json(
         { message: "Invalid Project Data" },
         { status: 400 },

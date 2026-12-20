@@ -3,7 +3,6 @@ import { useEffect, useState } from "react";
 import AddFormHeader from "../../components/shared/AddFormHeader";
 import AddFormFields from "../../components/shared/AddFormFields";
 import { useForm, useWatch } from "react-hook-form";
-import { useRouter } from "next/navigation";
 import {
   addProjectSchema,
   AddProjectValues,
@@ -34,7 +33,6 @@ export default function EditForm() {
     control,
     name: "description",
   });
-  const router = useRouter();
   async function onSubmit(formValues: AddProjectValues) {
     try {
       setError("");
