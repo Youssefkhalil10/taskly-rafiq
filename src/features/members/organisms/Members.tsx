@@ -6,6 +6,7 @@ type MembersProps = {
 };
 
 export default function Members({ members }: MembersProps) {
+  const role = ["admin", "owner", "viewer", "member"];
   return (
     <>
       <div className="bg-palette-060-30 mx-auto mt-7 w-full max-w-144.25 px-3 sm:mt-7 sm:px-4 md:mt-21 md:px-0">
@@ -44,7 +45,9 @@ export default function Members({ members }: MembersProps) {
 
             <div className="ml-12 flex items-center justify-start md:ml-0">
               <span className="bg-primary text-caption text-background h-6 w-fit shrink-0 rounded-xl px-2 py-1 sm:px-3">
-                {member.role.toUpperCase()}
+                {role.includes(member.role)
+                  ? member.role.toLocaleUpperCase()
+                  : "UNKNOWN"}
               </span>
             </div>
           </div>

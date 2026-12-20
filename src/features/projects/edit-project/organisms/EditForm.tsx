@@ -49,7 +49,7 @@ export default function EditForm() {
       await updateProject(formValues, currentProject.id);
 
       toast.success("Project updated successfully");
-    } catch (error) {
+    } catch {
       setError("Failed To Edit Project, Try Again Later");
     }
   }

@@ -4,7 +4,7 @@ export const memberSchema = z.object({
   id: z.string().uuid(),
   project_id: z.string().uuid(),
   user_id: z.string().uuid(),
-  role: z.string(),
+  role: z.enum(["admin", "owner", "viewer", "member"]),
   created_at: z.string(),
   email: z.string().nullable(),
   name: z.string().nullable(),
