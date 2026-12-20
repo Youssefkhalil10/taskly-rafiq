@@ -49,7 +49,11 @@ export default function ResetForm() {
     async function handleRecoverySession() {
       const hash = window.location.hash;
 
-      if (!hash) return;
+      if (!hash) {
+        setError(true);
+        setIsRecoveryLoading(false);
+        return;
+      }
 
       const params = new URLSearchParams(hash.slice(1));
 
