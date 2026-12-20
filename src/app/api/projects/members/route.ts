@@ -1,3 +1,4 @@
+import { membersResponseSchema } from "@/features/members/schemas/membersSchema";
 import { getAuthConfig } from "@/lib/auth/config";
 import { getAccessToken } from "@/lib/auth/getAccessToken";
 import { NextResponse } from "next/server";
@@ -60,9 +61,16 @@ export async function GET(request: Request) {
 
     const members = await membersResponse.json();
 
-    return NextResponse.json({
-      members,
-    });
+    const validationMembers = membersResponseSchema.safeParse({ members });
+
+    if (!validation.success) {
+      return NextResponse.json(
+        { message: "Invalid members response from server" },
+        { status: 502 },
+      );
+    }
+
+    return NextResponse.json(validationMembers.data);
   } catch {
     return NextResponse.json(
       { message: "Something went wrong" },
