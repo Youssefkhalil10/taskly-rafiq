@@ -13,9 +13,13 @@ export async function POST(request: Request) {
     }
     const { baseUrl, apiKey } = getAuthConfig();
     const redirectURL = new URL(`${baseUrl}/auth/v1/recover`);
+    const appURL = process.env.NEXT_PUPBLIC_APP_URL;
+    if (!appURL) {
+      throw new Error("NEXT_PUBLIC_APP_URL is not configured");
+    }
     redirectURL.searchParams.set(
       "redirect_to",
-      "http://localhost:3000/reset-password",
+      new URL("/reset-password", appURL).toString(),
     );
     const response = await fetch(redirectURL, {
       method: "POST",
