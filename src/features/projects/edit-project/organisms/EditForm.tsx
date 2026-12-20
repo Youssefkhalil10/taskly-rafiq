@@ -41,11 +41,16 @@ export default function EditForm() {
       if (!currentProject?.id) {
         throw new Error("Project ID not found");
       }
+      if (
+        formValues.name === currentProject.name &&
+        formValues.description === currentProject.description
+      ) {
+        return toast.error("You need to change the values before Save Changes");
+      }
 
       await updateProject(formValues, currentProject.id);
 
       toast.success("Project updated successfully");
-      router.push("/project");
     } catch (error) {
       toast.error(
         error instanceof Error
