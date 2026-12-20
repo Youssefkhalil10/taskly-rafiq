@@ -163,6 +163,14 @@ export async function PATCH(request: Request) {
       );
     }
 
+    const projectIdValidation = z.uuid().safeParse(projectId);
+    if (!projectIdValidation.success) {
+      return NextResponse.json(
+        { message: "Invalid Project ID" },
+        { status: 400 },
+      );
+    }
+
     const { baseUrl, apiKey } = getAuthConfig();
     const response = await fetch(
       `${baseUrl}/rest/v1/projects?id=eq.${projectId}`,

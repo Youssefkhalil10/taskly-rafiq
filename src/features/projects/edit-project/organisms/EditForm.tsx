@@ -50,11 +50,7 @@ export default function EditForm() {
 
       toast.success("Project updated successfully");
     } catch (error) {
-      toast.error(
-        error instanceof Error
-          ? `Failed to update project: ${error.message}`
-          : "Failed to update project",
-      );
+      setError("Failed To Edit Project, Try Again Later");
     }
   }
 
@@ -87,7 +83,7 @@ export default function EditForm() {
 
         {error && (
           <p className="text-status-error text-body-small mt-8 mb-10 text-center">
-            Failed To Edit Project, Try Again Later
+            {error}
           </p>
         )}
 
