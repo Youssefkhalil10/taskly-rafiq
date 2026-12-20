@@ -1,3 +1,4 @@
+import { resetPasswordSchema } from "@/features/auth/schemas/resetPassword";
 import { getAuthConfig } from "@/lib/auth/config";
 import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
@@ -5,7 +6,8 @@ import { NextResponse } from "next/server";
 export async function POST(request: Request) {
   try {
     const { password } = await request.json();
-    if (typeof password !== "string" || password.length < 8) {
+    const validation = resetPasswordSchema.shape.password.safeParse(password);
+    if (!validation.success) {
       return NextResponse.json(
         { message: "Invalid password" },
         { status: 400 },
