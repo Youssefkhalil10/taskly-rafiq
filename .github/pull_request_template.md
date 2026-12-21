@@ -2,28 +2,28 @@
 
 ### 1. Submission Summary
 
-- Handle LogOut and Create ProjectList Page.
-- Create New Project and Handle Error
+- Handle Forget Password and Reset Password.
+- Create Edit Project Page
 - Handle Active Project Visibility and Responsive Design
 
 ### 2. Completed Tasks
 
-| Task ID | Task title                                               | Status    |
-| ------- | -------------------------------------------------------- | --------- |
-| TASK-01 | [Handle LogOut and Create ProjectList Page]              | Completed |
-| TASK-02 | [Create New Project and Handle Error]                    | Completed |
-| TASK-03 | [Handle Active Project Visibility and Responsive Design] | Completed |
+| Task ID | Task title                                   | Status    |
+| ------- | -------------------------------------------- | --------- |
+| TASK-01 | [Handle Forget Password and Reset Password.] | Completed |
+| TASK-02 | [Create Edit Project Page]                   | Completed |
+| TASK-03 | [Create Project List Members]                | Completed |
 
 ### 3. Task Demonstrations — Jam.dev
 
 Add one Jam.dev recording for every completed task. Each recording should show the feature working, the main user flow, and relevant edge cases.
 https://chromewebstore.google.com/detail/jam/iohjgamcilhbgmhbnllfolmkmmekfmci
 
-| Task ID | Task title                                               | Jam.dev recording                                        |
-| ------- | -------------------------------------------------------- | -------------------------------------------------------- |
-| TASK-01 | [Handle LogOut and Create ProjectList Page]              | [https://jam.dev/c/63ed1b18-3d5a-4fce-a5f5-6cc6affe236f] |
-| TASK-02 | [Create New Project and Handle Error]                    | [https://jam.dev/c/3176fb60-fe5b-4e39-bab3-42aa6264d234] |
-| TASK-03 | [Handle Active Project Visibility and Responsive Design] | [https://jam.dev/c/d706fa67-4d11-4500-8bbb-354ea9980a77] |
+| Task ID | Task title                                   | Jam.dev recording                                        |
+| ------- | -------------------------------------------- | -------------------------------------------------------- |
+| TASK-01 | [Handle Forget Password and Reset Password.] | [https://jam.dev/c/43331a5f-2a53-4054-af6a-309e3fe39e23] |
+| TASK-02 | [Create Edit Project Page]                   | [https://jam.dev/c/242764ec-2967-4b8a-92b5-7ab0a36389f2] |
+| TASK-03 | [Create Project List Members]                | [https://jam.dev/c/c18303e6-06e7-4dd6-9829-7d40e6f80370] |
 
 **Recording checklist**
 
