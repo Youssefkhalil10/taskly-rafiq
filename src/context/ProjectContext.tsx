@@ -30,8 +30,8 @@ function ProjectProvider({ children }: projectProviderProps) {
 
     async function getCurrentProject() {
       try {
-        const projects = await getProjects();
-        const project = projects.find(
+        const data = await getProjects(1000, 0);
+        const project = data.projects.find(
           (project: { id: string | undefined }) => project.id === projectId,
         );
         setCurrentProject(project ?? null);
