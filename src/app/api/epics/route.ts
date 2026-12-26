@@ -85,3 +85,53 @@ export async function POST(request: Request) {
     );
   }
 }
+
+export async function GET(request: Request) {
+  try {
+    const { searchParams } = new URL(request.url);
+    const projectId = searchParams.get("projectId");
+
+    if (!projectId) {
+      return NextResponse.json(
+        { message: "Project ID is required" },
+        { status: 400 },
+      );
+    }
+
+    const accessToken = await getAccessToken();
+    const { baseUrl, apiKey } = getAuthConfig();
+
+    const response = await fetch(
+      `${baseUrl}/rest/v1/epics?project_id=eq.${projectId}`,
+      {
+        method: "GET",
+        headers: {
+          apikey: apiKey,
+          Authorization: `Bearer ${accessToken}`,
+        },
+        cache: "no-store",
+      },
+    );
+
+    if (!response.ok) {
+      const error = await response.json();
+
+      return NextResponse.json(
+        { message: error.message || "Unable to get epics" },
+        { status: response.status },
+      );
+    }
+
+    const epics = await response.json();
+
+    return NextResponse.json(epics);
+  } catch (error) {
+    return NextResponse.json(
+      {
+        message:
+          error instanceof Error ? error.message : "Something went wrong",
+      },
+      { status: 500 },
+    );
+  }
+}

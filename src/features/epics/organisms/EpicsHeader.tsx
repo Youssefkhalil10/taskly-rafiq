@@ -18,7 +18,7 @@ export default function EpicsHeader() {
           <AddIcon width={3.7} height={6} />
         </span>
         <span className="text-palette-008-60 text-label-medium-2 mr-2 hover:cursor-pointer">
-          Project-Alpha
+          {isLoading || !currentProject ? "Loading..." : currentProject.name}
         </span>
         <span className="mt-1">
           <AddIcon width={3.7} height={6} />

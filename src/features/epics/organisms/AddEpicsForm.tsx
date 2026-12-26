@@ -2,14 +2,20 @@
 import RequireIcon from "@/assets/requireIcon.svg";
 import Select from "react-select";
 import { useEffect, useState } from "react";
-import { Controller, useForm } from "react-hook-form";
+import { Controller, useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { addEpicSchema } from "../schemas/addEpicsSchema";
+import { AddEpicFormData, addEpicSchema } from "../schemas/addEpicsSchema";
 import { createEpic } from "../logic/createEpic";
 import { toast } from "sonner";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { getMembers } from "@/features/members/logic/getMembers";
+
+type MemberOption = {
+  value: string;
+  label: string;
+};
+
 export default function AddEpicsForm() {
   const {
     register,
@@ -17,14 +23,21 @@ export default function AddEpicsForm() {
     control,
     formState: { errors },
   } = useForm({ resolver: zodResolver(addEpicSchema) });
+  const description = useWatch({
+    control,
+    name: "description",
+  });
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [options, setOptions] = useState([]);
+  const [options, setOptions] = useState<MemberOption[]>([]);
   const [isLoadingMembers, setIsLoadingMembers] = useState(false);
   const router = useRouter();
   const params = useParams();
-  const projectId = params.projectId;
+  const projectIdParam = params.projectId;
+  const projectId = Array.isArray(projectIdParam)
+    ? projectIdParam[0]
+    : projectIdParam;
 
-  const onSubmit = async (data) => {
+  const onSubmit = async (data: AddEpicFormData) => {
     try {
       setIsSubmitting(true);
 
@@ -119,6 +132,7 @@ export default function AddEpicsForm() {
           <div className="flex w-full min-w-0 flex-col px-2 min-[800px]:ml-2 min-[800px]:flex-1 min-[800px]:px-0">
             <textarea
               id="description"
+              maxLength={500}
               {...register("description")}
 
               className="bg-palette-002 text-body-large placeholder:text-body-large placeholder:text-palette-048-50 h-30 w-full min-w-0 resize-none rounded-lg border border-gray-300 px-4 pt-3 outline-none min-[800px]:ml-16 min-[800px]:w-[90%]"
@@ -129,7 +143,7 @@ export default function AddEpicsForm() {
               <p className="text-status-error text-body-small mt-2">Error</p>
             ) : (
               <span className="text-caption-2 text-palette-012 mt-1 self-end">
-                0/ 500 characters
+                {description?.length ?? 0}/ 500 characters
               </span>
             )}
           </div>
