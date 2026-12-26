@@ -1,9 +1,13 @@
-import React from "react";
+"use client";
 import EpicListHeader from "../molecules/EpicListHeader";
 import AddIcon from "@/assets/Cross.svg";
 import Search from "@/assets/Search.svg";
+import Link from "next/link";
+import { useParams } from "next/navigation";
 
 export default function ListHeader() {
+  const params = useParams<{ projectId: string }>();
+  const projectId = params.projectId;
   return (
     <div className="mb-10">
       <EpicListHeader />
@@ -26,15 +30,15 @@ export default function ListHeader() {
             />
           </div>
 
-          <button
-            type="submit"
+          <Link
+            href={`/project/${projectId}/epics/new`}
             className="text-background bg-palette-058-20 text-label-medium mr-8 ml-2 w-full rounded-sm px-4 py-3 hover:cursor-pointer max-[800px]:hidden min-[800px]:w-40"
           >
             <span className="flex items-center justify-center gap-1">
               <AddIcon width={11} height={11} />
               New Epic
             </span>
-          </button>
+          </Link>
         </div>
       </div>
     </div>
