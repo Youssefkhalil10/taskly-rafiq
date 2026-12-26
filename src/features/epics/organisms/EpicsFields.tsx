@@ -14,23 +14,27 @@ export default function EpicsFields() {
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   return (
-    <div>
+    <div className="w-full min-w-0">
       {/* Title */}
-      <div className="mt-10 mb-8 flex max-w-[95%] flex-col items-start justify-between gap-3 px-5 min-[800px]:flex-row sm:px-0">
-        <label htmlFor="name" className="text-caption text-palette-012 sm:ml-8">
+      <div className="mt-10 mb-8 flex w-full max-w-[95%] flex-col items-start justify-between gap-3 px-5 min-[800px]:flex-row sm:px-0">
+        <label
+          htmlFor="name"
+          className="text-caption text-palette-012 min-[800px]:ml-8"
+        >
           TITLE <span className="text-status-error">*</span>
         </label>
 
-        <div className="flex w-fit flex-col justify-between px-2 sm:ml-2 sm:flex-1 sm:px-0">
+        <div className="flex w-full min-w-0 flex-col justify-between px-2 min-[800px]:ml-2 min-[800px]:flex-1 min-[800px]:px-0">
           <input
-            className="bg-palette-002 ml-34 w-[80%] rounded-sm border-gray-300 px-2 py-3 outline-none focus:border-0"
+            className="bg-palette-002 w-full min-w-0 rounded-sm border-gray-300 px-2 py-3 outline-none focus:border-0 min-[800px]:ml-34 min-[800px]:w-[80%]"
             type="text"
             id="name"
             disabled={isSubmitting}
             {...register("name")}
             placeholder="e.g. Structural Foundation Phase"
           />
-          <span className="text-status-error text-label-medium-2 mt-1 ml-34 flex items-center gap-1">
+
+          <span className="text-status-error text-label-medium-2 mt-1 flex items-center gap-1 min-[800px]:ml-34">
             <RequireIcon width={11} height={11} />
             Title is required (minimum 3 characters)
           </span>
@@ -38,8 +42,8 @@ export default function EpicsFields() {
       </div>
 
       {/* Description */}
-      <div className="mt-10 mb-8 flex max-w-[95%] flex-col items-start gap-3 px-5 min-[800px]:flex-row sm:justify-start sm:px-0">
-        <div className="flex items-center gap-2 sm:ml-8">
+      <div className="mt-10 mb-8 flex w-full max-w-[95%] flex-col items-start gap-3 px-5 min-[800px]:flex-row min-[800px]:justify-start sm:px-0">
+        <div className="flex items-center gap-2 min-[800px]:ml-8">
           <label
             htmlFor="description"
             className="text-caption text-palette-012"
@@ -50,12 +54,12 @@ export default function EpicsFields() {
           <span className="text-palette-052-60 text-caption-2">Optional</span>
         </div>
 
-        <div className="flex w-full min-w-0 flex-col px-2 sm:ml-2 sm:flex-1 sm:px-0">
+        <div className="flex w-full min-w-0 flex-col px-2 min-[800px]:ml-2 min-[800px]:flex-1 min-[800px]:px-0">
           <textarea
             id="description"
             {...register("description")}
             disabled={isSubmitting}
-            className="bg-palette-002 text-body-large placeholder:text-body-large placeholder:text-palette-048-50 ml-16 h-30 w-[90%] min-w-0 resize-none rounded-lg border border-gray-300 px-4 pt-3 outline-none"
+            className="bg-palette-002 text-body-large placeholder:text-body-large placeholder:text-palette-048-50 h-30 w-full min-w-0 resize-none rounded-lg border border-gray-300 px-4 pt-3 outline-none min-[800px]:ml-16 min-[800px]:w-[90%]"
             placeholder="Describe the scope and objectives of this epic..."
           />
 
@@ -70,8 +74,8 @@ export default function EpicsFields() {
       </div>
 
       {/* Assignee & Deadline */}
-      <div className="mt-8 mb-8 flex flex-col gap-5 px-5 min-[800px]:flex-row sm:ml-8 sm:gap-6 sm:pr-8">
-        <div className="flex w-full min-w-0 flex-col gap-2 sm:flex-1">
+      <div className="mt-8 mb-8 flex w-full flex-col gap-5 px-5 min-[800px]:ml-8 min-[800px]:flex-row min-[800px]:gap-6 min-[800px]:pr-8">
+        <div className="flex w-full min-w-0 flex-col gap-2 min-[800px]:flex-1">
           <label
             htmlFor="assignee"
             className="text-label-medium-2 text-palette-001"
@@ -82,13 +86,13 @@ export default function EpicsFields() {
           <select
             name="assignee"
             id="assignee"
-            className="bg-palette-002 w-full rounded-md p-2"
+            className="bg-palette-002 w-full min-w-0 rounded-md p-2"
           >
             <option value="1">Select a member</option>
           </select>
         </div>
 
-        <div className="flex w-full min-w-0 flex-col gap-2 sm:flex-1">
+        <div className="flex w-full min-w-0 flex-col gap-2 min-[800px]:flex-1">
           <label
             htmlFor="deadline"
             className="text-label-medium-2 text-palette-001"
@@ -100,16 +104,16 @@ export default function EpicsFields() {
             type="date"
             name="deadline"
             id="deadline"
-            className="bg-palette-002 w-full rounded-md p-2"
+            className="bg-palette-002 w-full min-w-0 rounded-md p-2"
           />
         </div>
       </div>
 
       {/* Buttons */}
-      <div className="mt-8 mr-3 mb-8 flex flex-col-reverse gap-3 px-5 min-[800px]:flex-row sm:items-center sm:justify-end">
+      <div className="mt-8 mr-3 mb-8 flex w-full flex-col-reverse gap-3 px-5 min-[800px]:flex-row min-[800px]:items-center min-[800px]:justify-end">
         <Link
           href={"/project"}
-          className="mr-2 w-full rounded-lg py-3 text-center hover:cursor-pointer sm:w-auto"
+          className="mr-2 w-full rounded-lg py-3 text-center hover:cursor-pointer min-[800px]:w-auto"
         >
           Cancel
         </Link>
@@ -117,7 +121,7 @@ export default function EpicsFields() {
         <button
           type="submit"
           disabled={isSubmitting}
-          className="text-background bg-palette-058-20 text-label-medium w-full rounded-lg px-4 py-3 hover:cursor-pointer sm:w-40"
+          className="text-background bg-palette-058-20 text-label-medium w-full rounded-lg px-4 py-3 hover:cursor-pointer min-[800px]:w-40"
         >
           Create Epic
         </button>
