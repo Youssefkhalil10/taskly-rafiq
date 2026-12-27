@@ -1,29 +1,31 @@
-## Weekly Submission — Week [3]
+## Weekly Submission — Week [5]
 
 ### 1. Submission Summary
 
-- Handle Forget Password and Reset Password.
-- Create Edit Project Page
-- Handle Active Project Visibility and Responsive Design
+- Handle Pagination
+- Create New Epic Page
+- Create Epics List Page
 
 ### 2. Completed Tasks
 
-| Task ID | Task title                                   | Status    |
-| ------- | -------------------------------------------- | --------- |
-| TASK-01 | [Handle Forget Password and Reset Password.] | Completed |
-| TASK-02 | [Create Edit Project Page]                   | Completed |
-| TASK-03 | [Create Project List Members]                | Completed |
+| Task ID | Task title                    | Status    |
+| ------- | ----------------------------- | --------- |
+| TASK-01 | [- Handle Pagination          |
+| ]       | Completed                     |
+| TASK-02 | [Create New Epic Page]        | Completed |
+| TASK-03 | [Create Project List Members] | Completed |
 
 ### 3. Task Demonstrations — Jam.dev
 
 Add one Jam.dev recording for every completed task. Each recording should show the feature working, the main user flow, and relevant edge cases.
 https://chromewebstore.google.com/detail/jam/iohjgamcilhbgmhbnllfolmkmmekfmci
 
-| Task ID | Task title                                   | Jam.dev recording                                        |
-| ------- | -------------------------------------------- | -------------------------------------------------------- |
-| TASK-01 | [Handle Forget Password and Reset Password.] | [https://jam.dev/c/43331a5f-2a53-4054-af6a-309e3fe39e23] |
-| TASK-02 | [Create Edit Project Page]                   | [https://jam.dev/c/242764ec-2967-4b8a-92b5-7ab0a36389f2] |
-| TASK-03 | [Create Project List Members]                | [https://jam.dev/c/c18303e6-06e7-4dd6-9829-7d40e6f80370] |
+| Task ID | Task title                                               | Jam.dev recording                                        |
+| ------- | -------------------------------------------------------- | -------------------------------------------------------- |
+| TASK-01 | [- Handle Pagination                                     |
+| ]       | [https://jam.dev/c/7c5a242e-8cb2-41ff-949c-a6d9f78ea669] |
+| TASK-02 | [Create New Epic Page]                                   | [https://jam.dev/c/5e3404c0-b65e-405e-8583-034b1104473d] |
+| TASK-03 | [Create Epics List Page]                                 | [https://jam.dev/c/5e3404c0-b65e-405e-8583-034b1104473d] |
 
 **Recording checklist**
 
