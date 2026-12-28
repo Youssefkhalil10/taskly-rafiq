@@ -5,7 +5,26 @@ import { getAccessToken } from "@/lib/auth/getAccessToken";
 import { NextResponse } from "next/server";
 import z from "zod";
 
-export async function GET() {
+export async function GET(request: Request) {
+  const { searchParams } = new URL(request.url);
+  const limitParam = searchParams.get("limit");
+  const offsetParam = searchParams.get("offset");
+
+  const limit = Number(limitParam);
+  const offset = Number(offsetParam);
+  if (
+    limitParam === null ||
+    offsetParam === null ||
+    !Number.isInteger(limit) ||
+    limit <= 0 ||
+    !Number.isInteger(offset) ||
+    offset < 0
+  ) {
+    return NextResponse.json(
+      { message: "Invalid pagination parameters" },
+      { status: 400 },
+    );
+  }
   try {
     const accessToken = await getAccessToken();
 
@@ -19,12 +38,13 @@ export async function GET() {
     const { baseUrl, apiKey } = getAuthConfig();
 
     const projectsResponse = await fetch(
-      `${baseUrl}/rest/v1/rpc/get_projects`,
+      `${baseUrl}/rest/v1/rpc/get_projects?limit=${limit}&offset=${offset}`,
       {
         method: "GET",
         headers: {
           apikey: apiKey,
           Authorization: `Bearer ${accessToken}`,
+          Prefer: "count=exact",
         },
         cache: "no-store",
       },
@@ -37,8 +57,18 @@ export async function GET() {
           { status: 401 },
         );
       }
+
       return NextResponse.json(
         { message: "Unable to get projects, please try again" },
+        { status: 502 },
+      );
+    }
+    const contentRange = projectsResponse.headers.get("Content-Range");
+    const total = Number(contentRange?.split("/")[1]);
+
+    if (!Number.isInteger(total) || total < 0) {
+      return NextResponse.json(
+        { message: "Invalid projects count" },
         { status: 502 },
       );
     }
@@ -55,6 +85,7 @@ export async function GET() {
 
     return NextResponse.json({
       projects,
+      total,
     });
   } catch {
     return NextResponse.json(
