@@ -9,9 +9,19 @@ export const epicSchema = z.object({
 
   description: z.string(),
 
-  created_by: z.uuid(),
+  created_by: z
+    .object({
+      id: z.uuid(),
+      name: z.string().nullable(),
+    })
+    .nullable(),
 
-  assignee_id: z.uuid().nullable(),
+  assignee: z
+    .object({
+      id: z.uuid(),
+      name: z.string().nullable(),
+    })
+    .nullable(),
 
   created_at: z.string(),
 
@@ -22,6 +32,9 @@ export const epicSchema = z.object({
   epic_number: z.number(),
 });
 
-export const epicsResponseSchema = z.array(epicSchema);
+export const epicsResponseSchema = z.object({
+  epics: z.array(epicSchema),
+  total: z.number(),
+});
 
 export type Epic = z.infer<typeof epicSchema>;

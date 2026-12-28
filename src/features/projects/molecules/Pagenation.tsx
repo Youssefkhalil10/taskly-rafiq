@@ -6,22 +6,24 @@ import Link from "next/link";
 type PaginationProps = {
   totalPage: number;
   currentPage: number;
+  basePath: string;
 };
 export default function Pagination({
   totalPage,
   currentPage,
+  basePath,
 }: PaginationProps) {
   const searchParams = useSearchParams();
   const page = 1;
-  const pref = `/project?page=${currentPage - 1}`;
-  const next = `/project?page=${currentPage + 1}`;
+  const pref = `${basePath}?page=${currentPage - 1}`;
+  const next = `${basePath}?page=${currentPage + 1}`;
   const params = new URLSearchParams(searchParams.toString());
   params.set("page", `${page}`);
-  const href = `/project?${params.toString()}`;
+  const href = `${basePath}?${params.toString()}`;
 
   const lastPageParams = new URLSearchParams(searchParams.toString());
   lastPageParams.set("page", `${totalPage}`);
-  const lastPageHref = `/project?${lastPageParams.toString()}`;
+  const lastPageHref = `${basePath}?${lastPageParams.toString()}`;
   if (totalPage <= 1) {
     return null;
   }
@@ -52,7 +54,7 @@ export default function Pagination({
             const page = index + 1;
             const params = new URLSearchParams(searchParams.toString());
             params.set("page", `${page}`);
-            const href = `/project?${params.toString()}`;
+            const href = `${basePath}?${params.toString()}`;
             return (
               <Link
                 href={href}
@@ -83,7 +85,7 @@ export default function Pagination({
               const page = index + 2;
               const params = new URLSearchParams(searchParams.toString());
               params.set("page", `${page}`);
-              const href = `/project?${params.toString()}`;
+              const href = `${basePath}?${params.toString()}`;
               return (
                 <Link
                   href={href}
@@ -136,7 +138,7 @@ export default function Pagination({
             const page = currentPage + index - 1;
             const params = new URLSearchParams(searchParams.toString());
             params.set("page", `${page}`);
-            const href = `/project?${params.toString()}`;
+            const href = `${basePath}?${params.toString()}`;
             return (
               <Link
                 href={href}
@@ -196,7 +198,7 @@ export default function Pagination({
             const page = totalPage - 2 + index;
             const params = new URLSearchParams(searchParams.toString());
             params.set("page", `${page}`);
-            const href = `/project?${params.toString()}`;
+            const href = `${basePath}?${params.toString()}`;
             return (
               <Link
                 href={href}

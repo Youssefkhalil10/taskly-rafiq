@@ -2,37 +2,36 @@ import CreatedBy from "@/assets/createdBy.svg";
 import DateIcon from "@/assets/Date.svg";
 
 import type { getEpics } from "../logic/getEpics";
-import type { getMembers } from "@/features/members/logic/getMembers";
 
 type EpicsListProps = {
-  epics: Awaited<ReturnType<typeof getEpics>>;
-  members: Awaited<ReturnType<typeof getMembers>>;
+  epics: Awaited<ReturnType<typeof getEpics>>["epics"];
+
+  observerRef: React.RefObject<HTMLDivElement | null>;
+  isFetchingMore: boolean;
 };
 
-export default function EpicsList({ epics, members }: EpicsListProps) {
+export default function EpicsList({
+  epics,
+  observerRef,
+  isFetchingMore,
+}: EpicsListProps) {
   return (
     <div className="grid w-full grid-cols-1 gap-6 px-4 lg:grid-cols-2">
       {epics.map((epic) => {
-        const assignee = members.find(
-          (member) => member.user_id === epic.assignee_id,
-        );
+        const assignee = epic.assignee;
+        const assigneeName = assignee?.name || "Unassigned";
 
-        const assigneeName = assignee?.name || assignee?.email || "Unassigned";
+        const initials =
+          assigneeName !== "Unassigned"
+            ? assigneeName
+                .split(" ")
+                .map((name) => name[0])
+                .join("")
+                .slice(0, 2)
+                .toUpperCase()
+            : "—";
 
-        const initials = assignee
-          ? assigneeName
-              .split(" ")
-              .map((name) => name[0])
-              .join("")
-              .slice(0, 2)
-              .toUpperCase()
-          : "—";
-
-        const creator = members.find(
-          (member) => member.user_id === epic.created_by,
-        );
-
-        const creatorName = creator?.name || creator?.email || "Unknown member";
+        const creatorName = epic.created_by?.name || "Unknown member";
 
         return (
           <div
@@ -89,6 +88,13 @@ export default function EpicsList({ epics, members }: EpicsListProps) {
           </div>
         );
       })}
+      <div ref={observerRef} className="h-5 w-full sm:hidden" />
+
+      {isFetchingMore && (
+        <p className="col-span-full text-center sm:hidden">
+          Loading more epics...
+        </p>
+      )}
     </div>
   );
 }

@@ -89,11 +89,23 @@ export async function POST(request: Request) {
 export async function GET(request: Request) {
   try {
     const { searchParams } = new URL(request.url);
+    const limitParam = searchParams.get("limit");
+    const offsetParam = searchParams.get("offset");
+    const limit = Number(limitParam);
+    const offset = Number(offsetParam);
     const projectId = searchParams.get("projectId");
 
-    if (!projectId) {
+    if (
+      !projectId ||
+      limitParam === null ||
+      offsetParam === null ||
+      !Number.isInteger(limit) ||
+      limit <= 0 ||
+      !Number.isInteger(offset) ||
+      offset < 0
+    ) {
       return NextResponse.json(
-        { message: "Project ID is required" },
+        { message: "Something went wrong in url, please try again" },
         { status: 400 },
       );
     }
@@ -102,12 +114,13 @@ export async function GET(request: Request) {
     const { baseUrl, apiKey } = getAuthConfig();
 
     const response = await fetch(
-      `${baseUrl}/rest/v1/epics?project_id=eq.${projectId}`,
+      `${baseUrl}/rest/v1/project_epics?project_id=eq.${projectId}&limit=${limit}&offset=${offset}`,
       {
         method: "GET",
         headers: {
           apikey: apiKey,
           Authorization: `Bearer ${accessToken}`,
+          Prefer: "count=exact",
         },
         cache: "no-store",
       },
@@ -121,10 +134,18 @@ export async function GET(request: Request) {
         { status: response.status },
       );
     }
+    const contentRange = response.headers.get("Content-Range");
+    const total = Number(contentRange?.split("/")[1]);
 
+    if (!Number.isInteger(total) || total < 0) {
+      return NextResponse.json(
+        { message: "Invalid Project Epics count" },
+        { status: 502 },
+      );
+    }
     const epics = await response.json();
 
-    return NextResponse.json(epics);
+    return NextResponse.json({ epics, total });
   } catch (error) {
     return NextResponse.json(
       {
