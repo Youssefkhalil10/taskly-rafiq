@@ -17,7 +17,7 @@ export default function Content() {
   const searchParams = useSearchParams();
   const observerRef = useRef<HTMLDivElement>(null);
   const [isFetchingMore, setIsFetchingMore] = useState(false);
-  const [mobileOffset, setMobileOffset] = useState(10);
+  const [mobileOffset, setMobileOffset] = useState(6);
   const [hasMore, setHasMore] = useState(true);
   const [isMobile, setIsMobile] = useState(false);
   const router = useRouter();
@@ -32,6 +32,8 @@ export default function Content() {
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState(false);
   const [retryCount, setRetryCount] = useState(0);
+  const [searchTerm, setSearchTerm] = useState(searchParams.get("title") || "");
+
   const totalPage = Math.ceil(total / limit);
   useEffect(() => {
     const fetchData = async () => {
@@ -40,7 +42,7 @@ export default function Content() {
         setError(false);
         const fetchOffset = isMobile ? 0 : offset;
         const [epicsData] = await Promise.all([
-          getEpics(projectId, limit, fetchOffset),
+          getEpics(projectId, limit, fetchOffset, searchTerm),
         ]);
 
         setEpics(epicsData.epics);
@@ -58,7 +60,7 @@ export default function Content() {
     if (projectId) {
       fetchData();
     }
-  }, [projectId, retryCount, offset, isMobile]);
+  }, [projectId, retryCount, offset, isMobile, searchTerm]);
 
   useEffect(() => {
     if (!searchParams.has("page")) {
@@ -77,7 +79,12 @@ export default function Content() {
           try {
             setIsFetchingMore(true);
 
-            const epicsData = await getEpics(projectId, limit, mobileOffset);
+            const epicsData = await getEpics(
+              projectId,
+              limit,
+              mobileOffset,
+              searchTerm,
+            );
 
             setEpics((prev) => [...prev, ...epicsData.epics]);
 
@@ -104,7 +111,7 @@ export default function Content() {
     return () => {
       observer.disconnect();
     };
-  }, [hasMore, isFetchingMore, isLoading, mobileOffset, projectId]);
+  }, [hasMore, isFetchingMore, isLoading, mobileOffset, projectId, searchTerm]);
   useEffect(() => {
     const mediaQuery = window.matchMedia("(max-width: 639px)");
 
@@ -120,26 +127,59 @@ export default function Content() {
       mediaQuery.removeEventListener("change", handleScreenChange);
     };
   }, []);
+  function handleSearch(value: string) {
+    setSearchTerm(value);
+    const trimmedValue = value.trim();
+
+    if (trimmedValue) {
+      setSearchTerm(trimmedValue);
+    } else {
+      setSearchTerm("");
+    }
+
+    const params = new URLSearchParams(searchParams.toString());
+    params.set("page", "1");
+
+    if (trimmedValue) {
+      params.set("title", trimmedValue);
+    } else {
+      params.delete("title");
+    }
+
+    router.replace(`/project/${projectId}/epics?${params.toString()}`);
+  }
   return (
     <div>
-      {isLoading ? (
+      {isLoading && epics.length === 0 && !searchTerm ? (
         <>
           <LoadingListHeader />
           <LoadingList />
         </>
-      ) : error ? (
-        <ErrorPage onRetry={() => setRetryCount((prev) => prev + 1)} />
-      ) : epics.length === 0 ? (
-        <EmptyList />
       ) : (
         <>
-          <ListHeader />
-          <EpicsList
-            epics={epics}
+          <ListHeader searchTerm={searchTerm} setSearchTerm={handleSearch} />
 
-            observerRef={observerRef}
-            isFetchingMore={isFetchingMore}
-          />
+          {isLoading ? (
+            <LoadingList />
+          ) : error ? (
+            <ErrorPage
+              title="epics"
+              onRetry={() => setRetryCount((prev) => prev + 1)}
+            />
+          ) : epics.length === 0 && searchTerm ? (
+            <p className="text-status-error ml-8">
+              No epics found matching your search
+            </p>
+          ) : epics.length === 0 ? (
+            <EmptyList />
+          ) : (
+            <EpicsList
+              epics={epics}
+              observerRef={observerRef}
+              isFetchingMore={isFetchingMore}
+            />
+          )}
+
           <div className="mt-20 mb-5 hidden sm:block">
             <Pagenation
               totalPage={totalPage}

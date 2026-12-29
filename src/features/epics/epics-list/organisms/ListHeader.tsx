@@ -5,7 +5,14 @@ import Search from "@/assets/Search.svg";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 
-export default function ListHeader() {
+type ListHeaderProps = {
+  searchTerm: string;
+  setSearchTerm: (value: string) => void;
+};
+export default function ListHeader({
+  searchTerm,
+  setSearchTerm,
+}: ListHeaderProps) {
   const params = useParams<{ projectId: string }>();
   const projectId = params.projectId;
   return (
@@ -22,6 +29,8 @@ export default function ListHeader() {
             <Search width={10} height={10} className="absolute top-4 left-2" />
 
             <input
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
               type="search"
               className="bg-palette-002 h-10 w-full rounded-sm pr-3 pl-7 outline-none"
               placeholder="Search Epics"

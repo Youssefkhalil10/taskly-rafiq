@@ -94,6 +94,7 @@ export async function GET(request: Request) {
     const limit = Number(limitParam);
     const offset = Number(offsetParam);
     const projectId = searchParams.get("projectId");
+    const searchTerm = searchParams.get("searchTerm")?.trim() || "";
 
     if (
       !projectId ||
@@ -113,13 +114,23 @@ export async function GET(request: Request) {
     const accessToken = await getAccessToken();
     const { baseUrl, apiKey } = getAuthConfig();
 
+    const params = new URLSearchParams({
+      project_id: `eq.${projectId}`,
+      limit: String(limit),
+      offset: String(offset),
+    });
+    if (searchTerm) {
+      params.set("title", `ilike.%${searchTerm}%`);
+    }
+
     const response = await fetch(
-      `${baseUrl}/rest/v1/project_epics?project_id=eq.${projectId}&limit=${limit}&offset=${offset}`,
+      `${baseUrl}/rest/v1/project_epics?${params.toString()}`,
       {
         method: "GET",
         headers: {
           apikey: apiKey,
           Authorization: `Bearer ${accessToken}`,
+          "Content-Type": "application/json",
           Prefer: "count=exact",
         },
         cache: "no-store",

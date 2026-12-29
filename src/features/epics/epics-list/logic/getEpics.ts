@@ -4,9 +4,10 @@ export async function getEpics(
   projectId: string,
   limit: number,
   offset: number,
+  searchTerm: string = "",
 ) {
   const response = await fetch(
-    `/api/epics?projectId=${projectId}&limit=${limit}&offset=${offset}`,
+    `/api/epics?projectId=${projectId}&limit=${limit}&offset=${offset}&searchTerm=${encodeURIComponent(searchTerm)}`,
     {
       method: "GET",
       cache: "no-store",

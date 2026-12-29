@@ -15,8 +15,15 @@ export default function Pagination({
 }: PaginationProps) {
   const searchParams = useSearchParams();
   const page = 1;
-  const pref = `${basePath}?page=${currentPage - 1}`;
-  const next = `${basePath}?page=${currentPage + 1}`;
+
+  const prevParams = new URLSearchParams(searchParams.toString());
+  prevParams.set("page", `${currentPage - 1}`);
+  const pref = `${basePath}?${prevParams.toString()}`;
+
+  const nextParams = new URLSearchParams(searchParams.toString());
+  nextParams.set("page", `${currentPage + 1}`);
+  const next = `${basePath}?${nextParams.toString()}`;
+
   const params = new URLSearchParams(searchParams.toString());
   params.set("page", `${page}`);
   const href = `${basePath}?${params.toString()}`;
