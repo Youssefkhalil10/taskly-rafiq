@@ -11,6 +11,7 @@ import EmptyList from "../molecules/EmptyList";
 import ErrorPage from "@/features/projects/molecules/ErrorPage";
 import LoadingList from "../molecules/LoadingList";
 import LoadingListHeader from "../molecules/LoadingListHeader";
+import EpicPopDetails from "../epics-Popup/templates/EpicPopDetails";
 
 export default function Content() {
   const { projectId } = useParams<{ projectId: string }>();
@@ -33,6 +34,11 @@ export default function Content() {
   const [error, setError] = useState(false);
   const [retryCount, setRetryCount] = useState(0);
   const [searchTerm, setSearchTerm] = useState(searchParams.get("title") || "");
+
+  // epicsPopDetails
+  const [selectedEpicTitle, setSelectedEpicTitle] = useState<string | null>(
+    null,
+  );
 
   const totalPage = Math.ceil(total / limit);
   useEffect(() => {
@@ -173,11 +179,20 @@ export default function Content() {
           ) : epics.length === 0 ? (
             <EmptyList />
           ) : (
-            <EpicsList
-              epics={epics}
-              observerRef={observerRef}
-              isFetchingMore={isFetchingMore}
-            />
+            <>
+              <EpicsList
+                epics={epics}
+                observerRef={observerRef}
+                isFetchingMore={isFetchingMore}
+                setSelectedEpicTitle={setSelectedEpicTitle}
+              />
+              {selectedEpicTitle && (
+                <EpicPopDetails
+                  title={selectedEpicTitle}
+                  setSelectedEpicTitle={setSelectedEpicTitle}
+                />
+              )}
+            </>
           )}
 
           <div className="mt-20 mb-5 hidden sm:block">

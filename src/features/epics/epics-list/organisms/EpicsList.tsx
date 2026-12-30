@@ -8,12 +8,14 @@ type EpicsListProps = {
 
   observerRef: React.RefObject<HTMLDivElement | null>;
   isFetchingMore: boolean;
+  setSelectedEpicTitle: React.Dispatch<React.SetStateAction<string | null>>;
 };
 
 export default function EpicsList({
   epics,
   observerRef,
   isFetchingMore,
+  setSelectedEpicTitle,
 }: EpicsListProps) {
   return (
     <div className="grid w-full grid-cols-1 gap-6 px-4 lg:grid-cols-2">
@@ -42,7 +44,12 @@ export default function EpicsList({
               EPIC-{epic.epic_number}
             </div>
 
-            <h4 className="text-heading-h3 text-primary mb-3">{epic.title}</h4>
+            <h4
+              onClick={() => setSelectedEpicTitle(epic.title)}
+              className="text-heading-h3 text-primary mb-3 hover:cursor-pointer"
+            >
+              {epic.title}
+            </h4>
 
             <div className="mb-2 flex">
               <div className="bg-primary text-label-large text-background mr-3 flex size-12 shrink-0 items-center justify-center rounded-xl p-3">

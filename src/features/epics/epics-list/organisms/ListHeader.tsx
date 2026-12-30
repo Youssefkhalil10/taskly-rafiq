@@ -33,7 +33,7 @@ export default function ListHeader({
               onChange={(e) => setSearchTerm(e.target.value)}
               type="search"
               className="bg-palette-002 h-10 w-full rounded-sm pr-3 pl-7 outline-none"
-              placeholder="Search Epics"
+              placeholder="Search epics..."
               name=""
               id=""
             />
