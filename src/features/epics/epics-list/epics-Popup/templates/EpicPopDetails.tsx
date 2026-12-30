@@ -38,8 +38,14 @@ export default function EpicPopDetails({
     loadEpic();
   }, [projectId, id]);
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/40 backdrop-blur-xs sm:items-center sm:p-4">
-      <div className="max-h-[95vh] w-full max-w-3xl overflow-y-auto rounded-xl bg-white p-6">
+    <div
+      className="fixed inset-0 z-50 flex items-end justify-center bg-black/40 backdrop-blur-xs sm:items-center sm:p-4"
+      onClick={() => setSelectedEpicId(null)}
+    >
+      <div
+        className="max-h-[95vh] w-full max-w-3xl overflow-y-auto rounded-xl bg-white p-6"
+        onClick={(e) => e.stopPropagation()}
+      >
         {isLoading && (
           <p className="text-status-success mt-8 text-center">Loading...</p>
         )}
