@@ -18,7 +18,7 @@ export default function TasksDetails() {
         </h2>
       </div>
 
-      {/* <div className="bg-palette-060-30 flex flex-col items-center text-center">
+      <div className="bg-palette-060-30 flex flex-col items-center text-center">
         <span className="mt-12">
           <NoTasks width={45} height={45} />
         </span>
@@ -36,11 +36,11 @@ export default function TasksDetails() {
           </span>
           Add Task
         </Link>
-      </div> */}
+      </div>
 
       {/* TASKS */}
 
-      <div className="border-palette-003 flex items-center justify-between rounded-xl border-[0.5px] p-3">
+      {/* <div className="border-palette-003 flex items-center justify-between rounded-xl border-[0.5px] p-3">
         <div className="flex-col items-center">
           <h3 className="text-primary text-label-medium sm:text-label-large">
             Initial architectural wireframes
@@ -62,7 +62,7 @@ export default function TasksDetails() {
             12 Oct 2025
           </span>
         </div>
-      </div>
+      </div> */}
     </div>
   );
 }

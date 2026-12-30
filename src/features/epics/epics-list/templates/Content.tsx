@@ -36,9 +36,7 @@ export default function Content() {
   const [searchTerm, setSearchTerm] = useState(searchParams.get("title") || "");
 
   // epicsPopDetails
-  const [selectedEpicTitle, setSelectedEpicTitle] = useState<string | null>(
-    null,
-  );
+  const [selectedEpicId, setSelectedEpicId] = useState<string | null>(null);
 
   const totalPage = Math.ceil(total / limit);
   useEffect(() => {
@@ -184,12 +182,12 @@ export default function Content() {
                 epics={epics}
                 observerRef={observerRef}
                 isFetchingMore={isFetchingMore}
-                setSelectedEpicTitle={setSelectedEpicTitle}
+                setSelectedEpicId={setSelectedEpicId}
               />
-              {selectedEpicTitle && (
+              {selectedEpicId && (
                 <EpicPopDetails
-                  title={selectedEpicTitle}
-                  setSelectedEpicTitle={setSelectedEpicTitle}
+                  id={selectedEpicId}
+                  setSelectedEpicId={setSelectedEpicId}
                 />
               )}
             </>

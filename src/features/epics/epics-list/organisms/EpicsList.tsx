@@ -8,14 +8,14 @@ type EpicsListProps = {
 
   observerRef: React.RefObject<HTMLDivElement | null>;
   isFetchingMore: boolean;
-  setSelectedEpicTitle: React.Dispatch<React.SetStateAction<string | null>>;
+  setSelectedEpicId: React.Dispatch<React.SetStateAction<string | null>>;
 };
 
 export default function EpicsList({
   epics,
   observerRef,
   isFetchingMore,
-  setSelectedEpicTitle,
+  setSelectedEpicId,
 }: EpicsListProps) {
   return (
     <div className="grid w-full grid-cols-1 gap-6 px-4 lg:grid-cols-2">
@@ -45,7 +45,7 @@ export default function EpicsList({
             </div>
 
             <h4
-              onClick={() => setSelectedEpicTitle(epic.title)}
+              onClick={() => setSelectedEpicId(epic.id)}
               className="text-heading-h3 text-primary mb-3 hover:cursor-pointer"
             >
               {epic.title}

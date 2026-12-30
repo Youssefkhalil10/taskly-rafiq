@@ -1,14 +1,17 @@
+"use client";
 import PopDetail from "@/assets/popDetail.svg";
 import CopyLink from "@/assets/copyLink.svg";
 import Close from "@/assets/close.svg";
-import Date from "@/assets/Date.svg";
+import DateIcon from "@/assets/Date.svg";
+import { EpicDetailsTyes } from "../types/EpicDeatilsTypes";
 type EpicsDetailsProps = {
-  title: string;
-  setSelectedEpicTitle: React.Dispatch<React.SetStateAction<string | null>>;
+  epicDetails: EpicDetailsTyes;
+  setSelectedEpicId: React.Dispatch<React.SetStateAction<string | null>>;
 };
 export default function EpicsDetails({
-  title,
-  setSelectedEpicTitle,
+  epicDetails,
+
+  setSelectedEpicId,
 }: EpicsDetailsProps) {
   return (
     <div className="mb-8">
@@ -17,7 +20,9 @@ export default function EpicsDetails({
       <div className="mb-4 flex justify-between">
         <div className="flex items-center gap-2">
           <PopDetail width={20} height={14} />
-          <p className="text-palette-026-60 text-label-medium-2">Epic-101</p>
+          <p className="text-palette-026-60 text-label-medium-2">
+            Epic-{epicDetails.epic_number}
+          </p>
         </div>
 
         <div className="flex items-center gap-4">
@@ -27,7 +32,7 @@ export default function EpicsDetails({
           </div>
           <span
             className="hover:cursor-pointer"
-            onClick={() => setSelectedEpicTitle(null)}
+            onClick={() => setSelectedEpicId(null)}
           >
             <Close width={14} height={14} />
           </span>
@@ -37,15 +42,16 @@ export default function EpicsDetails({
       {/* section 2 */}
       <div>
         <h2 className="text-primary text-heading-h3 border-palette-002 mb-3 rounded-xl border-[0.5px] p-2">
-          {title}
+          {epicDetails.title}
         </h2>
         <textarea
           name="description"
           id="desctiption"
           className="border-palette-002 outline-palette-002 text-primary text-body-large mt-5 mb-8 w-full resize-none rounded-xl border-[0.5px] p-2"
         >
-          A comprehensive review and upgrade of the core architectural
-          frameworks.
+          {epicDetails.description
+            ? epicDetails.description
+            : "no description provided"}
         </textarea>
       </div>
 
@@ -56,7 +62,11 @@ export default function EpicsDetails({
           <label className="text-palette-015-40 text-caption">Assignee</label>
 
           <select className="border-palette-002 outline-palette-002 mt-2 rounded-sm border-[0.5px] p-2">
-            <option className="text-primary text-body-medium">John Doe</option>
+            <option className="text-primary text-body-medium">
+              {!epicDetails.assignee.name
+                ? "Unassigned"
+                : epicDetails.assignee.name}
+            </option>
           </select>
         </div>
 
@@ -65,9 +75,13 @@ export default function EpicsDetails({
           <label className="text-palette-015-40 text-caption">Deadline</label>
           <p className="border-palette-002 outline-palette-002 text-body-medium text-primary mt-2 flex items-center gap-1 rounded-sm border-[0.5px] p-2">
             <span>
-              <Date width={13.5} height={15} />{" "}
+              <DateIcon width={13.5} height={15} />{" "}
             </span>
-            OCT 15, 2026
+            {new Date(epicDetails.deadline).toLocaleDateString("en-US", {
+              month: "short",
+              day: "numeric",
+              year: "numeric",
+            })}
           </p>
         </div>
 
@@ -77,10 +91,14 @@ export default function EpicsDetails({
 
           <p className="border-palette-002 text-primary outline-palette-002 text-body-medium mt-2 rounded-sm border-[0.5px] p-2">
             <span className="bg-primary text-background text-caption rounded-2xl p-2">
-              JD
+              {epicDetails.assignee.name
+                .split(" ")
+                .slice(0, 2)
+                .map((name) => name[0])
+                .join("")}
             </span>
             {"  "}
-            John Doe
+            {epicDetails.created_by.name}
           </p>
         </div>
 
@@ -90,9 +108,13 @@ export default function EpicsDetails({
 
           <p className="border-palette-002 outline-palette-002 text-body-medium text-primary mt-2 flex items-center gap-1 rounded-sm border-[0.5px] p-2">
             <span>
-              <Date width={13.5} height={15} />{" "}
+              <DateIcon width={13.5} height={15} />{" "}
             </span>
-            OCT 10, 2026
+            {new Date(epicDetails.created_at).toLocaleDateString("en-US", {
+              month: "short",
+              day: "numeric",
+              year: "numeric",
+            })}
           </p>
         </div>
       </div>
