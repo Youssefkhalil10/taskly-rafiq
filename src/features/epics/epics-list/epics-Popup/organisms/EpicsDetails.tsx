@@ -47,12 +47,9 @@ export default function EpicsDetails({
         <textarea
           name="description"
           id="desctiption"
+          defaultValue={epicDetails.description || "no description provided"}
           className="border-palette-002 outline-palette-002 text-primary text-body-large mt-5 mb-8 w-full resize-none rounded-xl border-[0.5px] p-2"
-        >
-          {epicDetails.description
-            ? epicDetails.description
-            : "no description provided"}
-        </textarea>
+        />
       </div>
 
       {/* section 3 */}
@@ -63,9 +60,7 @@ export default function EpicsDetails({
 
           <select className="border-palette-002 outline-palette-002 mt-2 rounded-sm border-[0.5px] p-2">
             <option className="text-primary text-body-medium">
-              {!epicDetails.assignee.name
-                ? "Unassigned"
-                : epicDetails.assignee.name}
+              {epicDetails.assignee?.name || "Unassigned"}
             </option>
           </select>
         </div>
@@ -91,11 +86,11 @@ export default function EpicsDetails({
 
           <p className="border-palette-002 text-primary outline-palette-002 text-body-medium mt-2 rounded-sm border-[0.5px] p-2">
             <span className="bg-primary text-background text-caption rounded-2xl p-2">
-              {epicDetails.assignee.name
+              {epicDetails.created_by.name
                 .split(" ")
                 .slice(0, 2)
                 .map((name) => name[0])
-                .join("")}
+                .join("") || ""}
             </span>
             {"  "}
             {epicDetails.created_by.name}

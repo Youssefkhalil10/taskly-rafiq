@@ -17,6 +17,7 @@ export default function EpicPopDetails({
 }: EpicDetailsProps) {
   const { projectId } = useParams<{ projectId: string }>();
   const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const [epicDetails, setEpicDetails] = useState<EpicDetailsTyes | null>(null);
   useEffect(() => {
     async function loadEpic() {
@@ -26,7 +27,9 @@ export default function EpicPopDetails({
         const data = await getEpicDetails(projectId, id);
         setEpicDetails(data);
       } catch (error) {
-        console.error("Failed to load epic:", error);
+        setError(
+          error instanceof Error ? error.message : "Something went wrong.",
+        );
       } finally {
         setIsLoading(false);
       }
@@ -40,6 +43,7 @@ export default function EpicPopDetails({
         {isLoading && (
           <p className="text-status-success mt-8 text-center">Loading...</p>
         )}
+        {error && <p className="text-status-error mt-8 text-center">{error}</p>}
         {epicDetails && (
           <EpicsDetails
             epicDetails={epicDetails}
