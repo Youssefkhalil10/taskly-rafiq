@@ -4,6 +4,8 @@ import CopyLink from "@/assets/copyLink.svg";
 import Close from "@/assets/close.svg";
 import DateIcon from "@/assets/Date.svg";
 import { EpicDetailsTyes } from "../types/EpicDeatilsTypes";
+import { usePathname, useSearchParams } from "next/navigation";
+import { useState } from "react";
 type EpicsDetailsProps = {
   epicDetails: EpicDetailsTyes;
   setSelectedEpicId: React.Dispatch<React.SetStateAction<string | null>>;
@@ -13,6 +15,29 @@ export default function EpicsDetails({
 
   setSelectedEpicId,
 }: EpicsDetailsProps) {
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+  const [isCopied, setIsCopied] = useState(false);
+
+  const handleCopyLink = async () => {
+    try {
+      const params = new URLSearchParams(searchParams.toString());
+
+      params.set("epicId", epicDetails.id);
+
+      const url = `${window.location.origin}${pathname}?${params.toString()}`;
+
+      await navigator.clipboard.writeText(url);
+
+      setIsCopied(true);
+
+      setTimeout(() => {
+        setIsCopied(false);
+      }, 2000);
+    } catch (error) {
+      console.error("Failed to copy link:", error);
+    }
+  };
   return (
     <div className="mb-8">
       <div className="bg-palette-006-30 mx-auto mt-3 mb-5 h-1 w-12 rounded-full sm:hidden" />
@@ -26,9 +51,14 @@ export default function EpicsDetails({
         </div>
 
         <div className="flex items-center gap-4">
-          <div className="flex items-center gap-1 hover:cursor-pointer">
+          <div
+            className="flex items-center gap-1 hover:cursor-pointer"
+            onClick={handleCopyLink}
+          >
             <CopyLink width={15} height={7.5} />
-            <span className="text-palette-001 text-body-medium">Copy Link</span>
+            <span className="text-palette-001 text-body-medium">
+              {isCopied ? "Copied!" : "Copy Link"}
+            </span>
           </div>
           <span
             className="hover:cursor-pointer"

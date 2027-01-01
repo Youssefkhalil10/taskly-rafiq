@@ -9,8 +9,6 @@ export async function getEpicDetails(projectId: string, epicId: string) {
     throw new Error("Faild to load epic details.");
   }
 
-  console.log("Epic API response:", data);
-
   if (!data.epic?.length) {
     throw new Error("Epic not found.");
   }

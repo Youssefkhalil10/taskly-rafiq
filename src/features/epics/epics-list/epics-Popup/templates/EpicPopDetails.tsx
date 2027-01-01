@@ -47,7 +47,7 @@ export default function EpicPopDetails({
         onClick={(e) => e.stopPropagation()}
       >
         {isLoading && (
-          <p className="text-status-success mt-8 text-center">Loading...</p>
+          <p className="text-primary mt-8 text-center">Loading...</p>
         )}
         {error && <p className="text-status-error mt-8 text-center">{error}</p>}
         {epicDetails && (
@@ -56,7 +56,7 @@ export default function EpicPopDetails({
             setSelectedEpicId={setSelectedEpicId}
           />
         )}
-        <TasksDetails />
+        {!isLoading && !error && <TasksDetails />}
       </div>
     </div>
   );

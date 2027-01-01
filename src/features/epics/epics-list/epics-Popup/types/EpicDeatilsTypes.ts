@@ -1,5 +1,6 @@
 export type EpicDetailsTyes = {
   title: string;
+  id: string;
   description: string;
   deadline: string;
   created_at: string;
