@@ -41,7 +41,11 @@ export default function ProjectList({
       </div>
 
       <div className="mt-20 mb-5 hidden sm:block">
-        <Pagenation totalPage={totalPage} currentPage={currentPage} />
+        <Pagenation
+          totalPage={totalPage}
+          currentPage={currentPage}
+          basePath={"/project"}
+        />
       </div>
     </>
   );

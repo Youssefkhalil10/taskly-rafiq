@@ -1,10 +1,18 @@
 import { epicsResponseSchema } from "../../schemas/EpicsSchema";
 
-export async function getEpics(projectId: string) {
-  const response = await fetch(`/api/epics?projectId=${projectId}`, {
-    method: "GET",
-    cache: "no-store",
-  });
+export async function getEpics(
+  projectId: string,
+  limit: number,
+  offset: number,
+  searchTerm: string = "",
+) {
+  const response = await fetch(
+    `/api/epics?projectId=${projectId}&limit=${limit}&offset=${offset}&searchTerm=${encodeURIComponent(searchTerm)}`,
+    {
+      method: "GET",
+      cache: "no-store",
+    },
+  );
 
   if (!response.ok) {
     const error = await response.json();

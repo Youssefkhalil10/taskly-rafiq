@@ -1,19 +1,21 @@
-## Weekly Submission — Week [5]
+## Weekly Submission — Week [6]
 
 ### 1. Submission Summary
 
-- Handle Pagination
-- Create New Epic Page
-- Create Epics List Page
+- Implement Pagenation for Project Epics
+- Impolement Search Functionality for Project Epics
+- Display Epic Details Popup
+- Task Board View- Empty State
 
 ### 2. Completed Tasks
 
-| Task ID | Task title                    | Status    |
-| ------- | ----------------------------- | --------- |
-| TASK-01 | [- Handle Pagination          |
-| ]       | Completed                     |
-| TASK-02 | [Create New Epic Page]        | Completed |
-| TASK-03 | [Create Project List Members] | Completed |
+| Task ID | Task title                                          | Status    |
+| ------- | --------------------------------------------------- | --------- |
+| TASK-01 | [ Implement Pagenation for Project Epics            |
+| ]       | Completed                                           |
+| TASK-02 | [Impolement Search Functionality for Project Epics] | Completed |
+| TASK-03 | [Display Epic Details Popup]                        | Completed |
+| TASK-04 | [Task Board View- Empty State]                      | Completed |
 
 ### 3. Task Demonstrations — Jam.dev
 
@@ -22,10 +24,11 @@ https://chromewebstore.google.com/detail/jam/iohjgamcilhbgmhbnllfolmkmmekfmci
 
 | Task ID | Task title                                               | Jam.dev recording                                        |
 | ------- | -------------------------------------------------------- | -------------------------------------------------------- |
-| TASK-01 | [- Handle Pagination                                     |
-| ]       | [https://jam.dev/c/7c5a242e-8cb2-41ff-949c-a6d9f78ea669] |
-| TASK-02 | [Create New Epic Page]                                   | [https://jam.dev/c/5e3404c0-b65e-405e-8583-034b1104473d] |
-| TASK-03 | [Create Epics List Page]                                 | [https://jam.dev/c/5e3404c0-b65e-405e-8583-034b1104473d] |
+| TASK-01 | [ Implement Pagenation for Project Epics                 |
+| ]       | [https://jam.dev/c/797a4025-35cb-47e1-9e89-71d8794ae630] |
+| TASK-02 | [Impolement Search Functionality for Project Epics]      | [https://jam.dev/c/797a4025-35cb-47e1-9e89-71d8794ae630] |
+| TASK-03 | [Display Epic Details Popup]                             | [https://jam.dev/c/67b89bd4-34bb-458e-b693-9756949e0f53] |
+| TASK-04 | [Task Board View- Empty State]                           | [https://jam.dev/c/6f91c903-9a04-4e1b-9822-6d9ac7ae128c] |
 
 **Recording checklist**
 

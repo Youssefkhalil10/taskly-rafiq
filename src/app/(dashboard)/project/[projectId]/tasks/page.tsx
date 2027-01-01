@@ -1,5 +1,5 @@
-import React from "react";
+import Content from "@/features/tasks/templates/Content";
 
 export default function page() {
-  return <div></div>;
+  return <Content />;
 }
